@@ -521,14 +521,38 @@ $('home').addEventListener('click', e => {
 $('home').querySelector('label.big').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('quickCam').click(); } });
 
 /* ---------- 빠른 저장: 사진 한 장으로 ---------- */
-$('quickCam').addEventListener('change', e => {
+async function readPhotoGPS(file){
+  try {
+    if (!window.exifr) await loadScript('https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js');
+    const gps = await window.exifr.gps(file);
+    if (gps && Number.isFinite(gps.latitude) && Number.isFinite(gps.longitude)) {
+      return {lat: gps.latitude, lng: gps.longitude};
+    }
+  } catch {}
+  return null;
+}
+$('quickCam').addEventListener('change', async e => {
   const file = e.target.files[0]; e.target.value = '';
   if (!file) return;
-  const b = basePos() || {lat: 37.5665, lng: 126.978};
+  const photoGPS = await readPhotoGPS(file);
+  const b = photoGPS || basePos() || {lat: 37.5665, lng: 126.978};
   openForm({name: '', lat: b.lat, lng: b.lng}, true);
+  if (photoGPS) {
+    status('사진의 촬영 위치를 확인했어요. 주변 장소를 찾고 있어요.');
+    reverse(b.lat, b.lng, address => {
+      if (draft && $('pf')) {
+        draft.address = address;
+        $('fAddr').textContent = address || '사진 촬영 위치';
+      }
+    });
+    if (map) map.panTo(new kakao.maps.LatLng(b.lat, b.lng));
+    loadCands();
+  } else {
+    status('사진에 위치 정보가 없어 현재 위치를 사용해요.');
+    loadCands();
+    locate(false, () => loadCands());
+  }
   processPhoto(file, true);
-  loadCands();
-  locate(false, () => loadCands());
 });
 
 function loadCands(){
