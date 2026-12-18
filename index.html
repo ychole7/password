@@ -315,6 +315,11 @@ body{background:#f6faf8;color:var(--ink)}
 .direct-add{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:11px;width:100%;margin-top:13px;padding:13px;text-align:left;border:1px solid #cfe9dc;border-radius:16px;background:#eff9f4;color:#23483a}
 .direct-add>span{grid-row:1/3;width:40px;height:40px;border-radius:13px;background:#d9f3e7;color:#0eaa80;display:grid;place-items:center;font-size:25px}
 .direct-add b{font-size:14px}.direct-add small{font-size:11px;color:#71877c;margin-top:3px}
+.nearby-photo{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 17px;padding:14px;border:1px solid #cfe9dc;border-radius:16px;background:linear-gradient(110deg,#effaf5,#e5f6ee);color:#23483a}
+.nearby-photo-icon{flex:none;width:44px;height:44px;border-radius:13px;background:#d7f2e5;color:#078568;display:grid;place-items:center;font-size:25px}
+.nearby-photo>span:nth-child(2){flex:1;min-width:0}.nearby-photo b,.nearby-photo small{display:block}.nearby-photo b{font-size:15px;font-weight:800}.nearby-photo small{font-size:11px;color:#71877c;margin-top:3px}.nearby-photo strong{font-size:24px;color:#078568}
+.nearby-section-title{font-size:13px;font-weight:800;color:#64766f;margin:4px 0 8px}
+
 
 </style>
 </head>
@@ -338,10 +343,6 @@ body{background:#f6faf8;color:var(--ink)}
     <button class="hl" data-h="list">저장한 곳 <b id="hCount">0</b> ›</button>
   </div>
   <div id="near"></div>
-  <label class="big" for="quickCam" tabindex="0">
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-    <span>안내문 찍어서 저장</span>
-  </label>
   <div class="recent" id="recent"></div>
   <nav class="bottom-nav" aria-label="주요 메뉴">
     <button class="active" data-h="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>지도</span></button>
@@ -817,7 +818,7 @@ function openNearby(kind){
   const codes = kind === 'all' ? Object.values(NEAR_CODES) : [NEAR_CODES[kind]];
   const tabs = [['all', '전체'], ['cafe', '카페'], ['food', '식당'], ['hotel', '숙소']]
     .map(([k, n]) => `<button data-act="nearby" data-k="${k}" class="${kind === k ? 'on' : ''}">${n}</button>`).join('');
-  const head = `<h2>주변 가게</h2><p class="sub">${myPos ? '내 위치' : '지도 가운데'}에서 500m 안, 가까운 순</p><div class="tabs">${tabs}</div>`;
+  const head = `<h2>장소 추가</h2><p class="sub">주변 상점을 선택하거나 사진으로 정보를 불러오세요.</p><label class="nearby-photo" for="quickCam"><span class="nearby-photo-icon">▧</span><span><b>사진 촬영 · 불러오기</b><small>안내문을 찍거나 사진을 선택해 비밀번호 자동 인식</small></span><strong>›</strong></label><div class="nearby-section-title">주변 상점 선택</div><div class="tabs">${tabs}</div>`;
   openSheet(head + '<p class="empty">불러오는 중…</p>', 'nearby');
   Promise.all(codes.map(c => new Promise(r => ps.categorySearch(c, (d, st) => r(st === kakao.maps.services.Status.OK ? d : []),
     {location: at, radius: 500, sort: kakao.maps.services.SortBy.DISTANCE}))))
