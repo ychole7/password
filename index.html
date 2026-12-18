@@ -355,10 +355,6 @@ body{background:#f6faf8;color:var(--ink)}
     <button class="hl" data-h="list">저장한 곳 <b id="hCount">0</b> ›</button>
   </div>
   <div id="near"></div>
-  <label class="big" for="quickCam" tabindex="0">
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-    <span>안내문 찍어서 저장</span>
-  </label>
   <div class="recent" id="recent"></div>
 
 </div>
@@ -537,7 +533,7 @@ document.addEventListener('click', e => {
     case 'here': locate(true, pos => reverse(pos.lat, pos.lng, addr => openForm({name: '', address: addr, ...pos}))); break;
   }
 });
-$('home').querySelector('label.big').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('quickCam').click(); } });
+
 
 /* ---------- 빠른 저장: 사진 한 장으로 ---------- */
 $('quickCam').addEventListener('change', e => {
