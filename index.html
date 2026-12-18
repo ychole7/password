@@ -694,10 +694,7 @@ function openForm(d, quick = false){
       <div class="form-heading"><div><span class="eyebrow">PASS PIN · PLACE</span><h2 id="fTitle">${p.id ? '장소 정보 수정' : '새 장소 추가'}</h2><p class="sub">장소에 필요한 정보를 안전하게 보관하세요.</p></div></div>
       ${quick ? '<h3>주변 장소 선택</h3><div class="cands" id="cands"><p class="sub">주변 가게 찾는 중…</p></div>' : ''}
       <p class="addr form-address" id="fAddr">${esc(p.address)}</p>
-      <div class="capture-grid">
-        <label class="capture-tile secondary">${cam}<b>사진 첨부</b><small>안내문·도어락 사진을 기록으로 보관</small><input type="file" id="camAdd" accept="image/*"></label>
-      </div>
-      <p id="ocrStatus"></p><div id="tokens"></div><div class="photos" id="fPhotos"></div>
+      <div class="photos" id="fPhotos"></div>
       <div class="form-section"><div class="block-title">장소 정보</div>
         <label class="f"><small>장소 이름</small><input name="name" required value="${esc(p.name)}" placeholder="예: 동네 카페"></label>
         <div class="field-caption">카테고리</div><div class="segs">${segs}</div>
@@ -715,7 +712,6 @@ function openForm(d, quick = false){
   refreshFormPhotos();
   const form = $('pf');
   form.addEventListener('focusin', e => { if (e.target.dataset.f) { lastField = e.target.dataset.f; updateTokenHint(); } });
-  $('camAdd').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) processPhoto(f, false); };
   form.onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(form), o = {...draft};
