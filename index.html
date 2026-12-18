@@ -22,7 +22,7 @@ button:focus-visible,a:focus-visible,label:focus-visible{outline:2px solid var(-
 h2{font-size:22px;margin:0 0 4px;line-height:1.3;font-weight:800}
 h3{font-size:13px;color:var(--sub);margin:18px 0 8px;font-weight:600}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#map{position:fixed;top:0;left:0;right:0;bottom:calc(var(--ph) - 22px);background:var(--soft)}
+#map{position:fixed;top:0;left:0;right:0;bottom:calc(var(--ph) - 22px);background:var(--soft);touch-action:none;overscroll-behavior:none}
 
 /* 상단 */
 .top{position:fixed;top:0;left:0;right:0;z-index:10;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
@@ -185,7 +185,7 @@ body{background:#f5f9f7;color:var(--ink)}
 .big{height:58px;border-radius:17px;background:linear-gradient(110deg,#078568,#12a47e);box-shadow:0 8px 18px rgba(7,133,104,.19);font-size:16px}
 .big:active{transform:scale(.985)}#home.here .big{height:48px;background:var(--g2);box-shadow:none}
 .recent{margin-top:9px}.recent button{height:36px;border-color:var(--line);border-radius:11px}
-.bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:11px -5px 0;padding:8px 0 0;border-top:1px solid var(--line)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:640px;margin:0 auto;padding:8px 16px calc(env(safe-area-inset-bottom) + 7px);border-top:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:0 -5px 18px rgba(20,60,48,.08);backdrop-filter:blur(14px)}
 .bottom-nav button{border:0;background:transparent;color:#87948f;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:650}
 .bottom-nav button .i{width:20px;height:20px}.bottom-nav button.active{color:var(--g)}.bottom-nav button.active .i{stroke-width:2.4}
 /* 하단 추가 메뉴 강조 */
@@ -255,7 +255,7 @@ body{background:#f6faf8;color:var(--ink)}
 .big{height:54px;border-radius:16px;background:linear-gradient(110deg,#0eaa80,#19bd91);box-shadow:0 7px 16px rgba(14,170,128,.17)}
 .bottom-nav{margin-top:10px;padding-top:7px}
 .bottom-nav button{font-size:10px;min-height:46px}
-.sheet{max-height:91vh;border-radius:27px 27px 0 0;background:#fbfdfc;padding:9px 18px calc(env(safe-area-inset-bottom) + 22px);box-shadow:0 -10px 32px rgba(20,60,48,.16)}
+.sheet{max-height:91vh;border-radius:27px 27px 0 0;background:#fbfdfc;padding:9px 18px calc(env(safe-area-inset-bottom) + 92px);box-shadow:0 -10px 32px rgba(20,60,48,.16)}
 .sheet .grab{background:#dcebe4}.sheet h2{font-size:24px;letter-spacing:-.04em}
 .detail-hero{display:flex;align-items:center;gap:13px;padding:14px 2px 18px;border-bottom:1px solid var(--line)}
 .detail-symbol{width:58px;height:58px;border-radius:19px;background:var(--g2);color:var(--g);display:grid;place-items:center;font-size:25px;flex:none}
@@ -349,8 +349,14 @@ body{background:#f6faf8;color:var(--ink)}
     <button data-h="list"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2z"/></svg><span>저장한 장소</span></button>
     <button data-h="tap"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>추가</span></button>
     <button data-h="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>설정</span></button>
-  </nav>
+  </div>
 </div>
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <button class="active" data-h="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>지도</span></button>
+  <button data-h="list"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2z"/></svg><span>저장한 장소</span></button>
+  <button data-h="tap"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>추가</span></button>
+  <button data-h="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>설정</span></button>
+</nav>
 <input type="file" id="quickCam" class="hid" accept="image/*">
 
 <div class="sheet" id="sheet"></div>
@@ -503,6 +509,16 @@ new ResizeObserver(() => {
   if (map) map.relayout();
 }).observe($('home'));
 
+$('.bottom-nav').addEventListener('click', e => {
+  const t = e.target.closest('[data-h]'); if (!t) return;
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b === t));
+  switch (t.dataset.h) {
+    case 'home': closeSheet(); break;
+    case 'list': openList(); break;
+    case 'settings': openSettings(); break;
+    case 'tap': startAddFlow(); break;
+  }
+});
 $('home').addEventListener('click', e => {
   const t = e.target.closest('[data-h]'); if (!t) return;
   switch (t.dataset.h) {
