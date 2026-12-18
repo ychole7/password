@@ -88,6 +88,9 @@ h3{font-size:13px;color:var(--sub);margin:20px 0 8px;font-weight:600}
 .opt svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .opt b{display:block;font-weight:700}.opt small{color:var(--sub);font-size:13px}
 .cnt{color:var(--g)}
+.tabs{display:flex;gap:6px;margin:4px 0 6px;overflow-x:auto}
+.tabs button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:20px;height:36px;padding:0 16px;font-size:14px;font-weight:700}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .f{display:block;margin-top:12px}.f small{display:block;color:var(--sub);font-size:13px;margin-bottom:4px}
 .f input,.f textarea,.pinrow input{width:100%;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:12px;font-size:16px;outline:none}
 .f input:focus,.f textarea:focus,.pinrow input:focus{border-color:var(--g);background:var(--bg)}
@@ -470,6 +473,7 @@ function openList(){
 function openAdd(){
   openSheet(`
     <h2>장소 추가</h2>
+    <button class="opt" data-act="add-nearby"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>주변 가게에서 고르기</b><small>근처 카페·식당·숙소 목록에서 선택해요</small></span></button>
     <button class="opt" data-act="add-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span><b>가게 검색해서 추가</b><small>카카오맵에 있는 가게를 찾아요</small></span></button>
     <button class="opt" data-act="add-here"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span><b>지금 내 위치로 추가</b><small>현재 위치의 주소로 저장해요</small></span></button>
     <button class="opt" data-act="add-tap"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>지도에서 직접 찍기</b><small>원하는 위치를 눌러서 저장해요</small></span></button>`, 'add');
@@ -527,6 +531,11 @@ $('sheet').addEventListener('click', async e => {
       openForm({name: r.place_name, address: r.road_address_name || r.address_name, lat, lng, kid: r.id, cat: KAKAO_CAT[r.category_group_code] || 'etc'});
       break;
     }
+    case 'add-nearby':
+      if (myPos) openNearby('all');
+      else { openSheet('<h2>주변 가게</h2><p class="sub">위치 확인 중…</p>', 'nearby'); locate(true, () => openNearby('all'), () => openNearby('all')); }
+      break;
+    case 'nearby': openNearby(t.dataset.k); break;
     case 'add-search': closeSheet(); $('q').focus(); break;
     case 'add-here': locate(true, pos => reverse(pos.lat, pos.lng, addr => openForm({name: '', address: addr, ...pos}))); break;
     case 'add-tap': closeSheet(); addMode = true; $('banner').classList.add('on'); break;
@@ -601,7 +610,30 @@ function fitAll(){
   map.setBounds(b, 120, 40, 120, 40);
 }
 
-function locate(center = true, cb){
+/* ---------- 주변 가게 목록 ---------- */
+const NEAR_CODES = {cafe:'CE7', food:'FD6', hotel:'AD5'};
+function openNearby(kind){
+  if (!ps) { toast('지도가 아직 준비되지 않았어요'); return; }
+  const base = myPos ? new kakao.maps.LatLng(myPos.lat, myPos.lng) : map.getCenter();
+  const codes = kind === 'all' ? Object.values(NEAR_CODES) : [NEAR_CODES[kind]];
+  const tabs = [['all', '전체'], ['cafe', '카페'], ['food', '식당'], ['hotel', '숙소']]
+    .map(([k, n]) => `<button data-act="nearby" data-k="${k}" class="${kind === k ? 'on' : ''}">${n}</button>`).join('');
+  const head = `<h2>주변 가게</h2><p class="sub">${myPos ? '내 위치' : '지도 가운데'}에서 500m 안, 가까운 순</p><div class="tabs">${tabs}</div>`;
+  openSheet(head + '<p class="empty">불러오는 중…</p>', 'nearby');
+  Promise.all(codes.map(c => new Promise(r => ps.categorySearch(c, (d, st) => r(st === kakao.maps.services.Status.OK ? d : []),
+    {location: base, radius: 500, sort: kakao.maps.services.SortBy.DISTANCE}))))
+    .then(rs => {
+      const res = rs.flat().sort((a, b) => (+a.distance || 0) - (+b.distance || 0));
+      lastRes = res;
+      const saved = new Set(places.map(p => p.kid).filter(Boolean));
+      openSheet(head + (res.length ? res.map((r, i) => {
+        const c = CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc;
+        return `<button class="li" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}${saved.has(r.id) ? '<em>저장됨</em>' : ''}</b><small>${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
+      }).join('') : '<p class="empty">근처에 가게가 없어요. 지도를 옮기거나 검색해 보세요.</p>'), 'nearby');
+    });
+}
+
+function locate(center = true, cb, onErr){
   if (!navigator.geolocation) { toast('이 기기에서는 위치를 쓸 수 없어요'); return; }
   navigator.geolocation.getCurrentPosition(pos => {
     myPos = {lat: pos.coords.latitude, lng: pos.coords.longitude};
@@ -612,7 +644,7 @@ function locate(center = true, cb){
       if (center) map.panTo(ll);
     }
     if (cb) cb({...myPos});
-  }, () => toast('위치 권한을 허용해 주세요'), {enableHighAccuracy: true, timeout: 10000, maximumAge: 60000});
+  }, () => { toast('위치 권한을 허용해 주세요'); if (onErr) onErr(); }, {enableHighAccuracy: true, timeout: 10000, maximumAge: 60000});
 }
 
 function reverse(lat, lng, cb){
