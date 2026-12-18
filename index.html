@@ -188,14 +188,10 @@ body{background:#f5f9f7;color:var(--ink)}
 .bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:11px -5px 0;padding:8px 0 0;border-top:1px solid var(--line)}
 .bottom-nav button{border:0;background:transparent;color:#87948f;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:650}
 .bottom-nav button .i{width:20px;height:20px}.bottom-nav button.active{color:var(--g)}.bottom-nav button.active .i{stroke-width:2.4}
-/* 빠른 추가 강조 */
+/* 하단 추가 메뉴 강조 */
 .bottom-nav button[data-h="tap"]{position:relative;color:#fff;background:linear-gradient(135deg,#078568,#12a47e);border-radius:15px;min-height:52px;margin:-4px 3px 0;box-shadow:0 6px 15px rgba(7,133,104,.24);font-size:11px;font-weight:800;gap:1px}
 .bottom-nav button[data-h="tap"] .i{width:23px;height:23px;stroke-width:2.7}
 .bottom-nav button[data-h="tap"]:active{transform:scale(.96)}
-#mapAdd{position:fixed;right:16px;bottom:calc(var(--ph) + 66px);z-index:13;height:52px;padding:0 17px;border:0;border-radius:17px;background:linear-gradient(110deg,#078568,#12a47e);color:#fff;box-shadow:0 7px 20px rgba(7,133,104,.28);display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
-#mapAdd .i{width:22px;height:22px;stroke-width:2.7}
-#mapAdd:active{transform:scale(.96)}
-@media(max-height:740px){#mapAdd{bottom:calc(var(--ph) + 60px);height:48px}}
 
 .pin{border:1px solid rgba(7,133,104,.12);box-shadow:0 4px 12px rgba(20,60,48,.18);padding:4px 11px 4px 4px}
 .sheet{border-radius:26px 26px 0 0;box-shadow:0 -10px 32px rgba(20,60,48,.16);padding:8px 20px calc(env(safe-area-inset-bottom) + 24px)}
@@ -334,8 +330,6 @@ body{background:#f6faf8;color:var(--ink)}
   <div class="chips" id="chips"></div>
   <div id="banner"><span>추가할 위치를 지도에서 눌러 주세요</span><button id="bannerX" type="button">취소</button></div>
 </div>
-
-<button id="mapAdd" type="button" aria-label="장소 추가"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>장소 추가</span></button>
 
 <button id="bLoc" aria-label="내 위치"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 
@@ -1063,7 +1057,6 @@ function startAddFlow(){
     locate(true, () => openNearby('all'), () => openNearby('all'));
   }
 }
-$('mapAdd').onclick = startAddFlow;
 $('bLoc').onclick = () => locate(true);
 $('bannerX').onclick = () => { addMode = false; $('banner').classList.remove('on'); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && map) locate(false); });
