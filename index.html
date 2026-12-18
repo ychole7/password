@@ -849,7 +849,7 @@ $('sheet').addEventListener('click', async e => {
   switch (t.dataset.act) {
     case 'add-here':
       closeSheet();
-      locate(true, pos => reverse(pos.lat, pos.lng, address => openForm({name: '', address, ...pos})),
+      locate(true, () => openNearby('all'),
         () => toast('위치 권한을 확인해 주세요'));
       break;
     case 'add-photo':
