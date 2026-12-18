@@ -230,6 +230,76 @@ body{background:#f5f9f7;color:var(--ink)}
 #lockF button{height:54px;border-radius:15px;background:var(--g);padding:0 22px}
 @media(max-width:380px){.detail-head{gap:10px}.detail-symbol{width:50px;height:50px}.detail-title h2{font-size:20px}.detail-section-title small{font-size:10px}}
 
+
+/* PassPin V2 · A안 전체 화면 시스템 */
+:root{--g:#0eaa80;--g2:#e6f7f1;--ink:#172b35;--bg:#fbfdfc;--sub:#7b898d;--line:#e6efeb;--soft:#f2f8f5;--sh:0 8px 24px rgba(22,70,54,.10);--ph:350px}
+body{background:#f6faf8;color:var(--ink)}
+#map{background:#edf5f1;bottom:calc(var(--ph) - 18px)}
+.top{padding:calc(env(safe-area-inset-top) + 12px) 15px 0}
+.top form{min-height:54px;border:1px solid #e5f0eb;border-radius:19px;box-shadow:0 6px 20px rgba(26,75,57,.12)}
+.top .logo{background:linear-gradient(145deg,#18bd91,#079b73);width:36px;height:36px;border-radius:12px}
+.top input{font-size:15px}
+.chips button{border:1px solid var(--line);box-shadow:0 3px 10px rgba(25,55,45,.06);background:#fff}
+.chips button.on{background:var(--g);border-color:var(--g);color:#fff}
+#bLoc{right:16px;bottom:calc(var(--ph) + 8px);background:#fff;color:var(--g);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,60,48,.14)}
+#home{max-width:none;border-radius:26px 26px 0 0;background:#fff;border:1px solid #e9f1ed;border-bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -8px 28px rgba(20,60,48,.12)}
+.hh{margin:0 0 8px}.hl{font-size:16px}.hl b{background:var(--g2);color:var(--g);padding:2px 8px;border-radius:9px}
+.near{background:linear-gradient(135deg,#e9f8f2,#f4fbf8);border:1px solid #dcefe6;color:var(--ink);border-radius:18px;box-shadow:none;padding:12px;margin-bottom:10px}
+.nh{color:var(--ink)}.nh .dot{background:var(--g);box-shadow:0 0 0 4px rgba(14,170,128,.12)}.nh button{background:#d8f3e9;color:#078568}
+.nbox{background:#fff;color:var(--ink);border:1px solid #e3eee8}.nbox small,.nbox em{color:var(--sub);opacity:1}.nbox span{color:#173b30}
+.big{height:54px;border-radius:16px;background:linear-gradient(110deg,#0eaa80,#19bd91);box-shadow:0 7px 16px rgba(14,170,128,.17)}
+.bottom-nav{margin-top:10px;padding-top:7px}
+.bottom-nav button{font-size:10px;min-height:46px}
+.sheet{max-height:91vh;border-radius:27px 27px 0 0;background:#fbfdfc;padding:9px 18px calc(env(safe-area-inset-bottom) + 22px);box-shadow:0 -10px 32px rgba(20,60,48,.16)}
+.sheet .grab{background:#dcebe4}.sheet h2{font-size:24px;letter-spacing:-.04em}
+.detail-hero{display:flex;align-items:center;gap:13px;padding:14px 2px 18px;border-bottom:1px solid var(--line)}
+.detail-symbol{width:58px;height:58px;border-radius:19px;background:var(--g2);color:var(--g);display:grid;place-items:center;font-size:25px;flex:none}
+.detail-title{flex:1;min-width:0}.detail-title .chip{background:var(--g2)!important;color:var(--g);border-radius:20px}.detail-title h2{font-size:22px;margin:2px 0 3px}.detail-title .addr{font-size:12px}
+.detail-edit{width:40px;height:40px;border:0;border-radius:13px;background:#edf8f3;color:var(--g);font-size:21px}
+.detail-section-title{margin:18px 0 9px;font-size:15px;color:#24483a}
+.credential-list{display:grid;gap:9px}
+.credential-card{display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border:1px solid #e7f0eb;border-radius:16px;box-shadow:0 3px 12px rgba(20,60,48,.05)}
+.credential-icon{width:38px;height:38px;border-radius:12px;background:#e8f8f1;color:var(--g);display:grid;place-items:center;font-size:21px}
+.credential-main{flex:1;min-width:0}.credential-main small{display:block;color:var(--sub);font-size:12px;margin-bottom:3px}
+.credential-main .val{font-size:17px;color:#1c3a30;letter-spacing:.08em}.credential-main .val.mask{filter:none;color:#536d63;letter-spacing:.22em}
+.cp{height:38px;border-radius:11px;background:var(--g);font-size:13px}
+.detail-block{margin-top:18px}.block-title{font-size:14px;font-weight:800;color:#24483a;margin-bottom:8px;display:flex;justify-content:space-between}
+.memo{background:#f2f8f5;border:1px solid #e6efeb;border-radius:15px;line-height:1.65}
+.photos{margin-top:8px}.ph{width:94px;height:94px;border-radius:14px}.photo-add{font-size:30px;color:var(--g);background:#eaf8f2;border:1px dashed #b6e6d3}
+.saved-list{display:grid;gap:8px;margin-top:12px}
+.list-heading{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--g)}
+.list-heading h2,.settings-heading h2{margin:3px 0 10px}
+.list-search{height:48px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:0 13px;margin:8px 0 12px;color:var(--sub)}
+.list-search span{font-size:23px}.list-search input{border:0;outline:0;background:transparent;min-width:0;flex:1;font-size:14px}
+.list-filters{gap:7px;margin:0;overflow-x:auto}.list-filters button{background:#fff;border:1px solid var(--line);height:36px;border-radius:20px;padding:0 15px;font-size:13px}
+.list-filters button.on{background:var(--g);border-color:var(--g);color:#fff}
+.saved-row{display:flex;align-items:center;gap:11px;width:100%;min-height:68px;text-align:left;padding:9px 11px;border:1px solid #e8f0ec;border-radius:16px;background:#fff;box-shadow:0 3px 10px rgba(25,60,45,.04)}
+.saved-symbol{width:42px;height:42px;flex:none;border-radius:13px;background:color-mix(in srgb,var(--c),white 88%);color:var(--c);display:grid;place-items:center;font-size:19px}
+.saved-copy{min-width:0;flex:1}.saved-copy b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-copy small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
+.saved-distance{font-size:11px;color:var(--sub)}.saved-star{font-size:18px;color:#e8b33d}
+.place-form{padding-bottom:6px}.form-heading{padding:10px 0 4px}.form-heading h2{margin:4px 0}.form-address{margin:4px 0 12px}
+.capture-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.capture-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;border:1px solid #dcefe6;border-radius:17px;background:linear-gradient(145deg,#e8f8f1,#f3fbf7);color:var(--g);text-align:center;padding:12px}
+.capture-tile .i{width:28px;height:28px}.capture-tile b{font-size:13px;color:#1c4436}.capture-tile small{font-size:11px;color:var(--sub)}
+.capture-tile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.capture-tile.secondary{background:#fff;border-color:var(--line);color:#6f9284}
+.form-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.field-caption{font-size:13px;color:var(--sub);margin:12px 0 5px}
+.segs{gap:6px;flex-wrap:wrap}.seg{min-width:calc(33.333% - 5px)}.seg span{height:40px;border-radius:12px;background:#fff}
+.seg input:checked+span{background:var(--g2);border-color:#a9dfca;color:var(--g)}
+.f{margin-top:10px}.f small{font-weight:650}.f input,.f textarea{background:#fff;border:1px solid #e2ece6;border-radius:13px;padding:12px}
+.form-actions{position:sticky;bottom:-1px;background:#fbfdfc;padding:10px 0 calc(env(safe-area-inset-bottom) + 2px);z-index:2}
+.settings-heading{padding:10px 0 8px}.settings-heading .sub{margin:0 0 8px}
+.settings-card{background:#fff;border:1px solid #e7f0eb;border-radius:17px;padding:8px 13px;margin:10px 0;box-shadow:0 3px 12px rgba(25,60,45,.04)}
+.settings-row,.settings-link{display:flex;align-items:center;gap:11px;min-height:57px;padding:8px 0}
+.settings-icon{width:36px;height:36px;flex:none;border-radius:12px;background:#e8f8f1;color:var(--g);display:grid;place-items:center;font-size:19px}
+.settings-row div,.settings-link span:nth-child(2){flex:1;min-width:0}.settings-row b,.settings-link b{display:block;font-size:14px}.settings-row small,.settings-link small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
+.settings-row strong,.settings-link strong{font-size:13px;color:var(--sub)}.settings-link{width:100%;border:0;border-bottom:1px solid #edf2ef;background:transparent;text-align:left}.settings-link:last-child{border-bottom:0}
+.status-pill{font-size:11px;color:var(--sub);background:#f1f5f3;border-radius:20px;padding:5px 9px}.status-pill.enabled{background:#e4f7ee;color:var(--g)}
+.settings-card .pinrow{margin:6px 0 8px}.settings-foot{text-align:center;color:var(--sub);font-size:12px;margin:15px 0 4px}
+@media(max-width:380px){.sheet{padding-left:14px;padding-right:14px}.saved-row{gap:8px}.saved-symbol{width:38px;height:38px}.detail-title h2{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -259,10 +329,10 @@ body{background:#f5f9f7;color:var(--ink)}
   </label>
   <div class="recent" id="recent"></div>
   <nav class="bottom-nav" aria-label="주요 메뉴">
-    <button class="active" data-h="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button>
+    <button class="active" data-h="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>지도</span></button>
     <button data-h="list"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2z"/></svg><span>저장한 장소</span></button>
-    <button data-h="tap"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>지도에서 추가</span></button>
-    <button data-h="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>내 정보</span></button>
+    <button data-h="tap"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>추가</span></button>
+    <button data-h="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>설정</span></button>
   </nav>
 </div>
 <input type="file" id="quickCam" class="hid" accept="image/*">
@@ -503,33 +573,29 @@ function closeSheet(){ $('sheet').classList.remove('on'); $('sheet').dataset.mod
 async function openDetail(id){
   const p = places.find(x => x.id === id); if (!p) return;
   curId = id; delArm = false;
-  const c = cat(p);
-  const card = (label, val, key, secret) => val ? `<div class="card"><div class="card-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? 'data-act="reveal" role="button" aria-label="비밀번호 표시"' : ''}>${esc(secret ? '••••••••' : val)}</div></div><button class="cp" data-act="copy" data-k="${key}">복사</button></div>` : '';
+  const c = cat(p), photos = p.photos || [];
+  const card = (label, val, key, secret) => val ? `<div class="credential-card"><div class="credential-icon">${key === 'ssid' ? '⌁' : '●'}</div><div class="credential-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? 'data-act="reveal" role="button" aria-label="비밀번호 표시"' : ''}>${esc(secret ? '••••••••' : val)}</div></div><button class="cp" data-act="copy" data-k="${key}">복사</button></div>` : '';
   const none = !p.ssid && !p.wifipw && !p.wcpw;
-  const photos = p.photos || [];
   openSheet(`
-    <div class="detail-head">
+    <div class="detail-hero">
       <div class="detail-symbol" style="--c:${c.c}">${c.s}</div>
       <div class="detail-title"><span class="chip" style="--c:${c.c}">${c.n}</span><h2>${esc(p.name)}</h2><p class="addr">${esc(p.address)}</p></div>
+      <button class="detail-edit" data-act="edit" aria-label="수정">✎</button>
     </div>
-    <div class="detail-section-title"><span>저장된 비밀번호</span><small>눌러서 표시 · 버튼으로 복사</small></div>
-    <div class="cards">
-      ${card('와이파이 이름', p.ssid, 'ssid')}
-      ${card('와이파이 비번', p.wifipw, 'wifipw', true)}
-      ${card('화장실 비번', p.wcpw, 'wcpw', true)}
+    <div class="detail-section-title"><span>저장된 비밀번호</span><small>눈 아이콘으로 확인하고 복사하세요</small></div>
+    <div class="credential-list">
+      ${card('Wi-Fi 이름', p.ssid, 'ssid')}
+      ${card('Wi-Fi 비밀번호', p.wifipw, 'wifipw', true)}
+      ${card('화장실 비밀번호', p.wcpw, 'wcpw', true)}
     </div>
-    ${none ? '<p class="empty">저장된 비번이 없어요</p>' : ''}
-    ${p.memo ? `<div class="memo-wrap"><div class="detail-section-title"><span>메모</span></div><div class="memo">${esc(p.memo)}</div></div>` : ''}
-    ${photos.length ? `<div class="detail-section-title photo-title"><span>첨부 사진</span><small>${photos.length}장</small></div><div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}</div>` : ''}
-    ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}">마지막 확인 ${esc(p.checked)}${stale(p) ? ' · 바뀌었을 수 있어요' : ''}</p>` : ''}
-    <div class="btns">
-      <button data-act="checked">지금도 맞아요</button>
-      <button data-act="edit">수정</button>
-      <a href="https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">길찾기</a>
-    </div>
-    <button class="del" data-act="del">삭제</button>`, 'detail');
+    ${none ? '<p class="empty">저장된 비밀번호가 없어요.</p>' : ''}
+    ${p.memo ? `<section class="detail-block"><div class="block-title">메모</div><div class="memo">${esc(p.memo)}</div></section>` : ''}
+    ${photos.length ? `<section class="detail-block"><div class="block-title">첨부 사진 <small>${photos.length}장</small></div><div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}<button class="ph photo-add" data-act="edit">＋</button></div></section>` : ''}
+    ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}">마지막 확인 ${esc(p.checked)}${stale(p) ? ' · 변경되었을 수 있어요' : ''}</p>` : ''}
+    <div class="btns"><button data-act="checked">정보 확인 완료</button><button data-act="edit" class="pri">장소 정보 수정</button><a href="https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">길찾기</a></div>
+    <button class="del" data-act="del">장소 삭제</button>`, 'detail');
   if (map) map.panTo(new kakao.maps.LatLng(p.lat, p.lng));
-  for (const b of document.querySelectorAll('#dPhotos .ph')) b.querySelector('img').src = await photoURL(b.dataset.pid);
+  for (const b of document.querySelectorAll('#dPhotos .ph:not(.photo-add)')) b.querySelector('img').src = await photoURL(b.dataset.pid);
 }
 
 function formPhotosHTML(){
@@ -548,25 +614,30 @@ function openForm(d, quick = false){
   lastField = 'wifipw';
   const segs = Object.entries(CATS).map(([k, c]) => `<label class="seg"><input type="radio" name="cat" value="${k}"${p.cat === k ? ' checked' : ''}><span style="--c:${c.c}">${c.n}</span></label>`).join('');
   const cam = '<svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  const qr = '<svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>';
   openSheet(`
-    <form id="pf" autocomplete="off">
-      <h2 id="fTitle">${p.id ? '장소 수정' : '새 장소 저장'}</h2>
-      ${quick ? '<h3>어느 가게인가요?</h3><div class="cands" id="cands"><p class="sub">주변 가게 찾는 중…</p></div>' : ''}
-      <p class="addr" id="fAddr">${esc(p.address)}</p>
-      <div class="auto">
-        <label>${cam}${quick ? '한 장 더 찍기' : '사진으로 자동 입력'}<input type="file" id="camAuto" accept="image/*"></label>
-        <label class="plain">사진만 첨부<input type="file" id="camAdd" accept="image/*"></label>
+    <form id="pf" autocomplete="off" class="place-form">
+      <div class="form-heading"><div><span class="eyebrow">PASS PIN · PLACE</span><h2 id="fTitle">${p.id ? '장소 정보 수정' : '새 장소 추가'}</h2><p class="sub">장소에 필요한 정보를 안전하게 보관하세요.</p></div></div>
+      ${quick ? '<h3>주변 장소 선택</h3><div class="cands" id="cands"><p class="sub">주변 가게 찾는 중…</p></div>' : ''}
+      <p class="addr form-address" id="fAddr">${esc(p.address)}</p>
+      <div class="capture-grid">
+        <label class="capture-tile">${cam}<b>사진에서 자동 입력</b><small>OCR · QR 자동 인식</small><input type="file" id="camAuto" accept="image/*"></label>
+        <label class="capture-tile secondary">${cam}<b>사진 첨부</b><small>안내문·도어락 사진</small><input type="file" id="camAdd" accept="image/*"></label>
       </div>
-      <p id="ocrStatus"></p>
-      <div id="tokens"></div>
-      <div class="photos" id="fPhotos"></div>
-      <label class="f"><small>이름</small><input name="name" required value="${esc(p.name)}" placeholder="예: 동네 카페"></label>
-      <div class="segs">${segs}</div>
-      <label class="f"><small>와이파이 이름</small><input name="ssid" data-f="ssid" value="${esc(p.ssid)}" autocapitalize="off" spellcheck="false"></label>
-      <label class="f"><small>와이파이 비번</small><input name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" autocapitalize="off" spellcheck="false"></label>
-      <label class="f"><small>화장실 비번</small><input name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" autocapitalize="off" spellcheck="false"></label>
-      <label class="f"><small>메모</small><textarea name="memo" rows="2" placeholder="예: 2층 화장실, 영수증 하단에 비번">${esc(p.memo)}</textarea></label>
-      <div class="btns"><button type="button" data-act="cancel">취소</button><button class="pri" type="submit">저장</button></div>
+      <p id="ocrStatus"></p><div id="tokens"></div><div class="photos" id="fPhotos"></div>
+      <div class="form-section"><div class="block-title">장소 정보</div>
+        <label class="f"><small>장소 이름</small><input name="name" required value="${esc(p.name)}" placeholder="예: 동네 카페"></label>
+        <div class="field-caption">카테고리</div><div class="segs">${segs}</div>
+      </div>
+      <div class="form-section"><div class="block-title">비밀번호 정보</div>
+        <label class="f"><small>Wi-Fi 이름 (선택)</small><input name="ssid" data-f="ssid" value="${esc(p.ssid)}" autocapitalize="off" spellcheck="false"></label>
+        <label class="f"><small>Wi-Fi 비밀번호</small><input name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" autocapitalize="off" spellcheck="false"></label>
+        <label class="f"><small>화장실 비밀번호</small><input name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" autocapitalize="off" spellcheck="false"></label>
+      </div>
+      <div class="form-section"><div class="block-title">메모 및 사진</div>
+        <label class="f"><small>메모</small><textarea name="memo" rows="3" placeholder="예: 2층 화장실, 카운터에 문의">${esc(p.memo)}</textarea></label>
+      </div>
+      <div class="btns form-actions"><button type="button" data-act="cancel">취소</button><button class="pri" type="submit">저장하기</button></div>
     </form>`, 'form');
   refreshFormPhotos();
   const form = $('pf');
@@ -577,8 +648,7 @@ function openForm(d, quick = false){
     e.preventDefault();
     const f = new FormData(form), o = {...draft};
     ['name','ssid','wifipw','wcpw','memo'].forEach(k => o[k] = String(f.get(k) || '').trim());
-    o.cat = f.get('cat') || 'etc';
-    o.checked = today(); o.updated = Date.now();
+    o.cat = f.get('cat') || 'etc'; o.checked = today(); o.updated = Date.now();
     if (!o.id) o.id = uid();
     try {
       for (const ph of draft.newPhotos) { await photoPut({id: ph.id, placeId: o.id, blob: ph.blob}); urlCache.set(ph.id, ph.url); }
@@ -675,11 +745,30 @@ function updateTokenHint(){ const h = $('tokHint'); if (h) h.textContent = `누�
 function openList(){
   const base = basePos();
   const arr = visible().map(p => ({p, d: base ? dist(base, p) : 0})).sort((a, b) => a.d - b.d);
+  const rows = items => items.length ? items.map(({p,d}) => `<button class="saved-row" data-act="open" data-id="${esc(p.id)}"><span class="saved-symbol" style="--c:${cat(p).c}">${cat(p).s}</span><span class="saved-copy"><b>${esc(p.name)}</b><small>${cat(p).n} · ${[p.ssid && 'Wi-Fi',p.wcpw && '화장실'].filter(Boolean).join(', ') || '장소 정보'}</small></span><span class="saved-distance">${base ? fmtD(d) : ''}</span><span class="saved-star">${p.favorite ? '★' : '›'}</span></button>`).join('') : '<p class="empty">저장된 장소가 없어요. 지도에서 장소를 추가해 보세요.</p>';
   openSheet(`
-    <h2>${filter === 'all' ? '저장한 곳' : CATS[filter].n} <span class="cnt">${arr.length}</span></h2>
-    <p class="sub">${myPos ? '내 위치에서 가까운 순' : '지도 가운데에서 가까운 순'}</p>
-    ${arr.length ? arr.map(({p, d}) => `<button class="li" data-act="open" data-id="${esc(p.id)}"><i style="--c:${cat(p).c}">${cat(p).s}</i><b>${esc(p.name)}</b><small>${base ? fmtD(d) : ''}</small></button>`).join('')
-      : '<p class="empty">아직 저장한 곳이 없어요.<br>안내문을 찍어서 첫 장소를 저장해 보세요.</p>'}`, 'list');
+    <div class="list-heading"><div><span class="eyebrow">YOUR PLACES</span><h2>저장 목록 <span class="cnt">${arr.length}</span></h2></div><button class="ib" data-act="close" aria-label="닫기">×</button></div>
+    <label class="list-search"><span>⌕</span><input id="listSearch" type="search" placeholder="장소 이름, 메모 검색"></label>
+    <div class="tabs list-filters"><button class="on" data-list-filter="all">전체</button><button data-list-filter="wifi">Wi-Fi</button><button data-list-filter="wc">화장실</button><button data-list-filter="etc">기타</button></div>
+    <div class="saved-list" id="savedRows">${rows(arr)}</div>`, 'list');
+  const input = $('listSearch'), box = $('savedRows');
+  let active = 'all';
+  const update = () => {
+    const q = input.value.trim().toLowerCase();
+    const filtered = arr.filter(({p}) => {
+      const match = !q || [p.name,p.address,p.memo,p.ssid].join(' ').toLowerCase().includes(q);
+      const kind = active === 'all' || (active === 'wifi' && (p.ssid || p.wifipw)) || (active === 'wc' && p.wcpw) || (active === 'etc' && !p.ssid && !p.wifipw && !p.wcpw);
+      return match && kind;
+    });
+    box.innerHTML = rows(filtered);
+  };
+  input.addEventListener('input', update);
+  document.querySelector('.list-filters').addEventListener('click', e => {
+    const b=e.target.closest('[data-list-filter]'); if(!b)return;
+    active=b.dataset.listFilter;
+    document.querySelectorAll('.list-filters button').forEach(x=>x.classList.toggle('on',x===b));
+    update();
+  });
 }
 
 function openNearby(kind){
@@ -706,15 +795,18 @@ function openNearby(kind){
 function openSettings(){
   const has = !!lsGet(PINK);
   openSheet(`
-    <h2>설정</h2>
-    <h3>백업</h3>
-    <p class="sub">모든 정보는 이 폰에만 저장돼요. 폰을 바꾸거나 브라우저 데이터를 지우기 전에 백업해 두세요. 사진도 함께 저장돼요.</p>
-    <div class="btns" style="margin-top:4px"><button data-act="export">백업 파일 저장</button><button data-act="import">백업 불러오기</button></div>
-    <h3>앱 잠금</h3>
-    <p class="sub">${has ? '잠금이 켜져 있어요.' : '앱을 열 때 PIN 4~6자리를 물어봐요.'}</p>
-    <div class="pinrow"><input id="newpin" type="password" inputmode="numeric" maxlength="6" placeholder="새 PIN" autocomplete="off" aria-label="새 PIN"><button data-act="setpin">${has ? '변경' : '설정'}</button>${has ? '<button data-act="clearpin">끄기</button>' : ''}</div>
-    <h3>정보</h3>
-    <p class="sub">저장한 곳 ${places.length}개 · 사진 ${places.reduce((n, p) => n + (p.photos || []).length, 0)}장</p>
+    <div class="settings-heading"><span class="eyebrow">PASS PIN · PREFERENCES</span><h2>설정</h2><p class="sub">안전하고 편리한 사용 환경을 관리하세요.</p></div>
+    <section class="settings-card"><div class="settings-row"><span class="settings-icon">▣</span><div><b>앱 잠금 (PIN)</b><small>${has ? 'PIN으로 보호 중이에요.' : 'PIN을 설정해 앱을 보호하세요.'}</small></div><span class="status-pill ${has?'enabled':''}">${has?'켜짐':'꺼짐'}</span></div>
+      <div class="pinrow"><input id="newpin" type="password" inputmode="numeric" maxlength="6" placeholder="새 PIN 4~6자리" autocomplete="off" aria-label="새 PIN"><button data-act="setpin">${has ? '변경' : '설정'}</button>${has ? '<button data-act="clearpin">끄기</button>' : ''}</div>
+    </section>
+    <section class="settings-card"><button class="settings-link" data-act="export"><span class="settings-icon">↑</span><span><b>데이터 백업</b><small>사진을 포함해 JSON 파일로 저장</small></span><strong>›</strong></button>
+      <button class="settings-link" data-act="import"><span class="settings-icon">↓</span><span><b>데이터 복원</b><small>기존 백업 파일 불러오기</small></span><strong>›</strong></button>
+    </section>
+    <section class="settings-card"><div class="settings-row"><span class="settings-icon">◉</span><div><b>테마</b><small>소프트 민트 프리미엄</small></div><strong>라이트</strong></div>
+      <div class="settings-row"><span class="settings-icon">◎</span><div><b>OCR 자동 인식</b><small>사진에서 Wi-Fi 정보를 인식해요.</small></div><strong>사용 중</strong></div>
+      <div class="settings-row"><span class="settings-icon">ⓘ</span><div><b>앱 정보</b><small>PassPin · 장소별 비밀번호 관리</small></div><strong>V2.0</strong></div>
+    </section>
+    <p class="settings-foot">저장한 장소 ${places.length}개 · 사진 ${places.reduce((n,p)=>n+(p.photos||[]).length,0)}장</p>
     <button class="del" data-act="intro" style="color:var(--g)">사용법 다시 보기</button>`, 'settings');
 }
 
