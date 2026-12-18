@@ -161,6 +161,52 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #viewer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}
 #viewer.on{display:flex}#viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+
+/* PassPin V2 · Light Premium */
+:root{color-scheme:light;--g:#078568;--g2:#e5f6f0;--ink:#142923;--bg:#fff;--sub:#71817c;--line:#e5eeea;--soft:#f3f8f6;--red:#d64c59;--sh:0 8px 26px rgba(21,65,51,.10);--ph:330px}
+@media(prefers-color-scheme:dark){:root{color-scheme:light;--g:#078568;--g2:#e5f6f0;--ink:#142923;--bg:#fff;--sub:#71817c;--line:#e5eeea;--soft:#f3f8f6;--sh:0 8px 26px rgba(21,65,51,.10)}}
+body{background:#f5f9f7;color:var(--ink)}
+#map{background:#edf4f1;bottom:calc(var(--ph) - 12px)}
+.top{padding:calc(env(safe-area-inset-top) + 12px) 16px 0}
+.top form{min-height:56px;border:1px solid rgba(7,133,104,.08);border-radius:19px;box-shadow:0 8px 24px rgba(20,60,48,.12);padding-left:12px}
+.logo{width:36px;height:36px;border-radius:12px;box-shadow:0 4px 10px rgba(7,133,104,.18)}
+.top input{font-size:15px;padding:14px 9px}.top button{height:52px;padding:0 16px}
+.chips{gap:8px;margin-top:10px;padding:2px 1px 7px}
+.chips button{height:38px;padding:0 15px;border:1px solid var(--line);box-shadow:0 3px 10px rgba(25,55,45,.07);font-size:13px}
+.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+#banner{border-radius:14px;box-shadow:var(--sh)}
+#bLoc{right:16px;bottom:calc(var(--ph) + 8px);width:46px;height:46px;border:1px solid var(--line);color:var(--g);box-shadow:0 5px 18px rgba(20,60,48,.16)}
+#home{max-width:none;border-radius:26px 26px 0 0;padding:13px 16px calc(env(safe-area-inset-bottom) + 7px);box-shadow:0 -8px 28px rgba(20,60,48,.12);border:1px solid rgba(7,133,104,.06);border-bottom:0}
+.hh{margin:0 0 8px}.hl{font-size:16px;padding:7px 2px}.hl b{background:var(--g2);border-radius:9px;padding:1px 8px}
+.ib{background:var(--soft);color:var(--g);border:1px solid var(--line)}
+.near{background:linear-gradient(135deg,#087e65,#12a17d);border-radius:19px;padding:13px;margin-bottom:10px;box-shadow:0 8px 18px rgba(7,133,104,.18)}
+.nh{margin-bottom:9px}.nh b{font-size:16px}
+.nbox{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.16);border-radius:13px}
+.big{height:58px;border-radius:17px;background:linear-gradient(110deg,#078568,#12a47e);box-shadow:0 8px 18px rgba(7,133,104,.19);font-size:16px}
+.big:active{transform:scale(.985)}#home.here .big{height:48px;background:var(--g2);box-shadow:none}
+.recent{margin-top:9px}.recent button{height:36px;border-color:var(--line);border-radius:11px}
+.bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:11px -5px 0;padding:8px 0 0;border-top:1px solid var(--line)}
+.bottom-nav button{border:0;background:transparent;color:#87948f;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:650}
+.bottom-nav button .i{width:20px;height:20px}.bottom-nav button.active{color:var(--g)}.bottom-nav button.active .i{stroke-width:2.4}
+.pin{border:1px solid rgba(7,133,104,.12);box-shadow:0 4px 12px rgba(20,60,48,.18);padding:4px 11px 4px 4px}
+.sheet{border-radius:26px 26px 0 0;box-shadow:0 -10px 32px rgba(20,60,48,.16);padding:8px 20px calc(env(safe-area-inset-bottom) + 24px)}
+.grab{background:#dce8e2}.sheet h2{font-size:23px;letter-spacing:-.04em;margin:2px 0 7px}.sheet h3{color:#64766f;font-size:13px}
+.cards{gap:9px;margin-top:15px}.card{background:#f5faf8;border:1px solid #e6f0eb;border-radius:16px;padding:13px 12px 13px 15px}
+.card small{font-size:12px;color:#71817c;margin-bottom:3px}.val{font-size:18px;color:#18352b}
+.cp{background:var(--g);border-radius:11px;height:40px;padding:0 14px;font-size:13px}
+.memo{background:#f7faf8;border-color:#e7efeb;border-radius:15px}
+.btns>*{border-color:var(--line);border-radius:13px}.btns .pri{background:var(--g);border-color:var(--g)}
+.li{border-bottom-color:#edf2ef;padding:13px 2px}.li i{border-radius:9px;width:32px;height:32px}
+.tabs button.on{background:var(--g);border-color:var(--g)}.cands button.on{border-color:var(--g);background:var(--g2)}
+.f input,.f textarea,.pinrow input{background:#f7faf8;border-color:#e4ede8;border-radius:13px}
+.cover{background:radial-gradient(ellipse at 50% 18%,#e4f8ef 0,transparent 42%),#fbfdfc}
+.cover .logo{box-shadow:0 8px 20px rgba(7,133,104,.22)}.cover h1{letter-spacing:-.04em}
+.cover form input{background:#f4f9f6;border-color:#dce9e2}
+.cover form button,.go{background:linear-gradient(110deg,#078568,#12a47e);box-shadow:0 7px 18px rgba(7,133,104,.18)}
+.steps div{background:#f3f8f5;border:1px solid #e6efea;border-radius:14px}.steps b{background:var(--g)}
+#toast{border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+@media(max-height:740px){#home{padding-top:9px}.near{padding:10px 12px;margin-bottom:7px}.big{height:50px}.bottom-nav{margin-top:7px;padding-top:5px}.bottom-nav button{min-height:42px}}
+
 </style>
 </head>
 <body>
@@ -188,12 +234,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
     <span>안내문 찍어서 저장</span>
   </label>
-  <div class="row3">
-    <button data-h="nearby"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>주변 가게</button>
-    <button data-h="tap"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>지도에서 찍기</button>
-    <button data-h="here"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>지금 위치로</button>
-  </div>
   <div class="recent" id="recent"></div>
+  <nav class="bottom-nav" aria-label="주요 메뉴">
+    <button class="active" data-h="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>홈</span></button>
+    <button data-h="list"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2z"/></svg><span>저장한 장소</span></button>
+    <button data-h="tap"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>지도에서 추가</span></button>
+    <button data-h="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>내 정보</span></button>
+  </nav>
 </div>
 <input type="file" id="quickCam" class="hid" accept="image/*">
 
@@ -350,6 +397,7 @@ new ResizeObserver(() => {
 $('home').addEventListener('click', e => {
   const t = e.target.closest('[data-h]'); if (!t) return;
   switch (t.dataset.h) {
+    case 'home': closeSheet(); break;
     case 'list': openList(); break;
     case 'settings': openSettings(); break;
     case 'open': openDetail(t.dataset.id); break;
