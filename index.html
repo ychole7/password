@@ -315,6 +315,7 @@ body{background:#f6faf8;color:var(--ink)}
 .direct-add{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:11px;width:100%;margin-top:13px;padding:13px;text-align:left;border:1px solid #cfe9dc;border-radius:16px;background:#eff9f4;color:#23483a}
 .direct-add>span{grid-row:1/3;width:40px;height:40px;border-radius:13px;background:#d9f3e7;color:#0eaa80;display:grid;place-items:center;font-size:25px}
 .direct-add b{font-size:14px}.direct-add small{font-size:11px;color:#71877c;margin-top:3px}
+.loc-picker{margin:12px 0 15px;padding:13px;border:1px solid #dcece4;border-radius:15px;background:#f7fbf8}.loc-picker .sub{margin:4px 0 9px}.loc-search{display:flex;gap:7px}.loc-search input{min-width:0;flex:1;border:1px solid #dce8e1;border-radius:11px;padding:11px;font:inherit;background:#fff}.loc-search button{border:0;border-radius:11px;padding:0 14px;background:var(--g);color:#fff;font-weight:700}.loc-results{display:grid;gap:6px;margin-top:8px}.loc-results button{padding:10px;text-align:left;border:1px solid #e5eee9;border-radius:10px;background:#fff;color:var(--ink)}.loc-results small{display:block;color:var(--sub);margin-top:3px;font-size:11px}
 
 </style>
 </head>
@@ -635,7 +636,7 @@ function openForm(d, quick = false){
     <form id="pf" autocomplete="off" class="place-form">
       <div class="form-heading"><div><span class="eyebrow">PASS PIN · PLACE</span><h2 id="fTitle">${p.id ? '장소 정보 수정' : '새 장소 추가'}</h2><p class="sub">장소에 필요한 정보를 안전하게 보관하세요.</p></div></div>
       ${quick ? '<h3>주변 장소 선택</h3><div class="cands" id="cands"><p class="sub">주변 가게 찾는 중…</p></div>' : ''}
-      <p class="addr form-address" id="fAddr">${esc(p.address)}</p>
+      <div class="loc-picker"><b>장소 위치</b><p class="sub">현재 위치가 아니어도 장소명이나 주소로 찾아 지정할 수 있어요.</p><div class="loc-search"><input id="locQuery" type="search" placeholder="장소명 또는 주소 검색" enterkeyhint="search"><button type="button" data-act="loc-search">검색</button></div><div class="loc-results" id="locResults"></div></div><p class="addr form-address" id="fAddr">${esc(p.address)}</p>
       <div class="capture-grid">
         <label class="capture-tile">${cam}<b>사진에서 자동 입력</b><small>OCR · QR 자동 인식</small><input type="file" id="camAuto" accept="image/*"></label>
         <label class="capture-tile secondary">${cam}<b>사진 첨부</b><small>안내문·도어락 사진</small><input type="file" id="camAdd" accept="image/*"></label>
@@ -658,6 +659,7 @@ function openForm(d, quick = false){
   refreshFormPhotos();
   const form = $('pf');
   form.addEventListener('focusin', e => { if (e.target.dataset.f) { lastField = e.target.dataset.f; updateTokenHint(); } });
+  $('locQuery').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchFormLocation(); } });
   $('camAuto').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) processPhoto(f, true); };
   $('camAdd').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) processPhoto(f, false); };
   form.onsubmit = async e => {
@@ -827,12 +829,34 @@ function openSettings(){
     <button class="del" data-act="intro" style="color:var(--g)">사용법 다시 보기</button>`, 'settings');
 }
 
+let lastLocationResults = [];
+function searchFormLocation(){
+  const q = $('locQuery')?.value.trim();
+  if (!q) { toast('장소명이나 주소를 입력해 주세요'); return; }
+  if (!ps) { toast('지도가 아직 준비되지 않았어요'); return; }
+  $('locResults').innerHTML = '<p class="sub">장소를 찾고 있어요…</p>';
+  ps.keywordSearch(q, (data, st) => {
+    lastLocationResults = st === kakao.maps.services.Status.OK ? data : [];
+    $('locResults').innerHTML = lastLocationResults.length ? lastLocationResults.slice(0,8).map((r,i) => '<button type="button" data-act="loc-pick" data-i="'+i+'"><b>'+esc(r.place_name)+'</b><small>'+esc(r.road_address_name || r.address_name || '')+'</small></button>').join('') : '<p class="sub">검색 결과가 없어요. 다른 이름이나 주소로 검색해 주세요.</p>';
+  });
+}
 /* ---------- 시트 버튼 ---------- */
 $('sheet').addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const p = places.find(x => x.id === curId);
   switch (t.dataset.act) {
     case 'close': closeSheet(); break;
+    case 'loc-search': searchFormLocation(); break;
+    case 'loc-pick': {
+      const r = lastLocationResults[+t.dataset.i]; if (!r || !draft) return;
+      draft.name = r.place_name; draft.address = r.road_address_name || r.address_name || '';
+      draft.lat = +r.y; draft.lng = +r.x; draft.kid = r.id; draft.cat = KAKAO_CAT[r.category_group_code] || draft.cat || 'etc';
+      const f = $('pf'); if (f) { f.elements.name.value = draft.name; const radio = f.querySelector('input[name=cat][value="'+draft.cat+'"]'); if (radio) radio.checked = true; }
+      $('fAddr').textContent = draft.address; $('locResults').innerHTML = '<p class="sub">위치를 변경했어요. 저장하면 이 장소에 핀이 표시됩니다.</p>';
+      if (map) map.panTo(new kakao.maps.LatLng(draft.lat,draft.lng));
+      if ($('cands')) $('cands').innerHTML = '<p class="sub">선택한 장소로 위치가 변경됐어요.</p>';
+      break;
+    }
     case 'reveal': {
       const value = t.parentElement.querySelector('.val');
       const showing = t.getAttribute('aria-pressed') === 'true';
