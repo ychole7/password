@@ -207,6 +207,29 @@ body{background:#f5f9f7;color:var(--ink)}
 #toast{border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.16)}
 @media(max-height:740px){#home{padding-top:9px}.near{padding:10px 12px;margin-bottom:7px}.big{height:50px}.bottom-nav{margin-top:7px;padding-top:5px}.bottom-nav button{min-height:42px}}
 
+
+/* V2 detail and secure lock refinement */
+.detail-head{display:flex;align-items:center;gap:13px;padding:12px 0 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.detail-symbol{width:58px;height:58px;flex:none;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 6px 16px color-mix(in srgb,var(--c),transparent 72%)}
+.detail-title{min-width:0}.detail-title .chip{margin:0 0 5px}.detail-title h2{font-size:22px;margin:0 0 3px}.detail-title .addr{font-size:12px;margin:0;line-height:1.4}
+.detail-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 7px;font-size:14px;font-weight:800;color:#27483b}
+.detail-section-title small{font-size:11px;font-weight:500;color:var(--sub)}
+.card-main{min-width:0;flex:1}.card .val{font-size:17px;line-height:1.4;min-height:24px;cursor:pointer;letter-spacing:.02em}
+.card .val.mask{filter:none;color:#71817c;letter-spacing:.18em;font-size:16px}
+.card .val.mask.show{color:#18352b;letter-spacing:0;font-size:17px}
+.memo-wrap{margin-top:15px}.memo-wrap .detail-section-title{margin-top:0}
+.memo{margin-top:0;line-height:1.65;color:#42564e;background:#f6faf8;border:1px solid #e6efea}
+.photo-title{margin-top:17px}.photos{margin-top:7px}.ph{width:92px;height:92px;border-radius:14px;border:1px solid #e6efea}
+.sheet .btns{margin-top:18px}.sheet .chk{padding:8px 10px;background:#f5faf7;border-radius:10px}
+#lock.cover{background:radial-gradient(ellipse at 50% 22%,#dff6ec 0,transparent 44%),#fbfdfc}
+#lock .logo{width:78px;height:78px;border-radius:24px;margin-bottom:18px}
+#lock h1{font-size:32px;color:#163c30}
+#lock>p{font-size:15px;line-height:1.65;color:#72847c;margin:8px 0 25px}
+#lockF{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:320px}
+#lockF input{height:54px;border-radius:15px;background:#f2f8f5;border:1.5px solid #dcebe3;font-weight:700;letter-spacing:.35em}
+#lockF button{height:54px;border-radius:15px;background:var(--g);padding:0 22px}
+@media(max-width:380px){.detail-head{gap:10px}.detail-symbol{width:50px;height:50px}.detail-title h2{font-size:20px}.detail-section-title small{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -481,21 +504,23 @@ async function openDetail(id){
   const p = places.find(x => x.id === id); if (!p) return;
   curId = id; delArm = false;
   const c = cat(p);
-  const card = (label, val, key, secret) => val ? `<div class="card"><div><small>${label}</small><div class="val">${esc(val)}</div></div><button class="cp" data-act="copy" data-k="${key}">복사</button></div>` : '';
+  const card = (label, val, key, secret) => val ? `<div class="card"><div class="card-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? 'data-act="reveal" role="button" aria-label="비밀번호 표시"' : ''}>${esc(secret ? '••••••••' : val)}</div></div><button class="cp" data-act="copy" data-k="${key}">복사</button></div>` : '';
   const none = !p.ssid && !p.wifipw && !p.wcpw;
   const photos = p.photos || [];
   openSheet(`
-    <span class="chip" style="--c:${c.c}">${c.n}</span>
-    <h2>${esc(p.name)}</h2>
-    <p class="addr">${esc(p.address)}</p>
+    <div class="detail-head">
+      <div class="detail-symbol" style="--c:${c.c}">${c.s}</div>
+      <div class="detail-title"><span class="chip" style="--c:${c.c}">${c.n}</span><h2>${esc(p.name)}</h2><p class="addr">${esc(p.address)}</p></div>
+    </div>
+    <div class="detail-section-title"><span>저장된 비밀번호</span><small>눌러서 표시 · 버튼으로 복사</small></div>
     <div class="cards">
       ${card('와이파이 이름', p.ssid, 'ssid')}
       ${card('와이파이 비번', p.wifipw, 'wifipw', true)}
       ${card('화장실 비번', p.wcpw, 'wcpw', true)}
     </div>
     ${none ? '<p class="empty">저장된 비번이 없어요</p>' : ''}
-    ${p.memo ? `<div class="memo">${esc(p.memo)}</div>` : ''}
-    <div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}</div>
+    ${p.memo ? `<div class="memo-wrap"><div class="detail-section-title"><span>메모</span></div><div class="memo">${esc(p.memo)}</div></div>` : ''}
+    ${photos.length ? `<div class="detail-section-title photo-title"><span>첨부 사진</span><small>${photos.length}장</small></div><div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}</div>` : ''}
     ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}">마지막 확인 ${esc(p.checked)}${stale(p) ? ' · 바뀌었을 수 있어요' : ''}</p>` : ''}
     <div class="btns">
       <button data-act="checked">지금도 맞아요</button>
