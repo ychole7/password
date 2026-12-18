@@ -505,8 +505,9 @@ new ResizeObserver(() => {
   if (map) map.relayout();
 }).observe($('home'));
 
-$('home').addEventListener('click', e => {
-  const t = e.target.closest('[data-h]'); if (!t) return;
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-h]');
+  if (!t || !t.closest('#home, .bottom-nav')) return;
   switch (t.dataset.h) {
     case 'home': closeSheet(); break;
     case 'list': openList(); break;
