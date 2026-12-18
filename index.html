@@ -300,6 +300,15 @@ body{background:#f6faf8;color:var(--ink)}
 .settings-card .pinrow{margin:6px 0 8px}.settings-foot{text-align:center;color:var(--sub);font-size:12px;margin:15px 0 4px}
 @media(max-width:380px){.sheet{padding-left:14px;padding-right:14px}.saved-row{gap:8px}.saved-symbol{width:38px;height:38px}.detail-title h2{font-size:19px}}
 
+
+/* Add flow: nearby-first chooser */
+.nearby-empty{padding:18px 10px 8px;text-align:center;background:#f3f9f6;border:1px dashed #d7e9df;border-radius:16px;margin-top:12px}
+.nearby-empty .empty{padding:4px 0 2px;font-weight:750;color:#294b3c}
+.nearby-empty .sub{margin:0 0 6px;font-size:12px}
+.direct-add{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:11px;width:100%;margin-top:13px;padding:13px;text-align:left;border:1px solid #cfe9dc;border-radius:16px;background:#eff9f4;color:#23483a}
+.direct-add>span{grid-row:1/3;width:40px;height:40px;border-radius:13px;background:#d9f3e7;color:#0eaa80;display:grid;place-items:center;font-size:25px}
+.direct-add b{font-size:14px}.direct-add small{font-size:11px;color:#71877c;margin-top:3px}
+
 </style>
 </head>
 <body>
@@ -499,7 +508,14 @@ $('home').addEventListener('click', e => {
       if (myPos) openNearby('all');
       else { openSheet('<h2>주변 가게</h2><p class="sub">위치 확인 중…</p>', 'nearby'); locate(true, () => openNearby('all'), () => openNearby('all')); }
       break;
-    case 'tap': closeSheet(); addMode = true; $('banner').classList.add('on'); break;
+    case 'tap':
+      closeSheet();
+      if (myPos) openNearby('all');
+      else {
+        openSheet('<h2>주변 상점 찾기</h2><p class="sub">현재 위치를 확인하고 있어요…</p>', 'nearby');
+        locate(true, () => openNearby('all'), () => openNearby('all'));
+      }
+      break;
     case 'here': locate(true, pos => reverse(pos.lat, pos.lng, addr => openForm({name: '', address: addr, ...pos}))); break;
   }
 });
@@ -788,7 +804,8 @@ function openNearby(kind){
       openSheet(head + (res.length ? res.map((r, i) => {
         const c = CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc;
         return `<button class="li" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}${saved.has(r.id) ? '<em>저장됨</em>' : ''}</b><small>${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
-      }).join('') : '<p class="empty">근처에 가게가 없어요. 지도를 옮기거나 검색해 보세요.</p>'), 'nearby');
+      }).join('') : '<div class="nearby-empty"><p class="empty">주변에서 상점을 찾지 못했어요.</p><p class="sub">상점 목록에 없다면 장소를 직접 등록할 수 있어요.</p></div>') +
+      '<button class="direct-add" data-act="direct-add"><span>＋</span><b>목록에 없어요 · 직접 입력</b><small>장소명과 주소를 직접 입력해 저장</small></button>', 'nearby');
     });
 }
 
@@ -841,6 +858,11 @@ $('sheet').addEventListener('click', async e => {
     }
     case 'open': openDetail(t.dataset.id); break;
     case 'nearby': openNearby(t.dataset.k); break;
+    case 'direct-add': {
+      const b = basePos() || {lat: map ? map.getCenter().getLat() : 37.5665, lng: map ? map.getCenter().getLng() : 126.978};
+      reverse(b.lat, b.lng, address => openForm({name: '', address, lat: b.lat, lng: b.lng, cat: 'etc'}));
+      break;
+    }
     case 'pick': {
       const r = lastRes[+t.dataset.i]; if (!r) return;
       const ex = places.find(x => x.kid === r.id);
