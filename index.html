@@ -1060,6 +1060,16 @@ function startAddFlow(){
 }
 $('bLoc').onclick = () => locate(true);
 $('bannerX').onclick = () => { addMode = false; $('banner').classList.remove('on'); };
+// iOS Safari 페이지 핀치 확대는 지도 바깥에서만 차단하고, 지도 안 제스처는 Kakao Maps에 전달
+const isMapGesture = e => !!(e.target && e.target.closest && e.target.closest('#map'));
+['gesturestart','gesturechange','gestureend'].forEach(type => {
+  document.addEventListener(type, e => {
+    if (!isMapGesture(e) && type !== 'gestureend') e.preventDefault();
+  }, {capture:true, passive:false});
+});
+document.addEventListener('touchmove', e => {
+  if (e.touches && e.touches.length > 1 && !isMapGesture(e)) e.preventDefault();
+}, {capture:true, passive:false});
 document.addEventListener('visibilitychange', () => { if (!document.hidden && map) locate(false); });
 
 renderChips(); renderHome();
