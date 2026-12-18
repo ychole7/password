@@ -44,11 +44,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* 하단 홈 패널 */
 #home{position:fixed;left:0;right:0;bottom:0;z-index:15;max-width:640px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.14);padding:12px 16px calc(env(safe-area-inset-bottom) + 14px)}
-.hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hh{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 6px}
 .hl{border:0;background:none;padding:6px 2px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:4px}
 .hl b{color:var(--g)}
 .ib{width:40px;height:40px;border:0;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--sub)}
-.near{background:var(--g);color:#fff;border-radius:18px;padding:12px 12px 12px 14px;margin-bottom:10px}
+.near{background:var(--g);color:#fff;border-radius:18px;padding:12px 12px 12px 14px;margin-bottom:8px}
 .nh{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px}
 .nh .dot{width:8px;height:8px;border-radius:50%;background:#9ff0d6;box-shadow:0 0 0 4px rgba(159,240,214,.3)}
 .nh b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -58,14 +58,15 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .nbox small{display:block;font-size:12px;opacity:.85}
 .nbox span{display:block;font-size:18px;font-weight:800;letter-spacing:0;word-break:break-all;line-height:1.25}
 .nbox em{font-style:normal;font-size:11px;opacity:.85}
-.big{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;background:var(--g);color:#fff;padding:16px 18px;text-align:left}
-.near+.big{background:var(--g2);color:var(--g)}
-.big svg.i{width:30px;height:30px}
-.big b{display:block;font-size:17px;font-weight:800}.big small{font-size:13px;opacity:.85}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.row3 button{border:0;background:var(--soft);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700}
-.row3 svg.i{color:var(--g)}
-.recent{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:16px;background:var(--g);color:#fff;font-size:17px;font-weight:800}
+#home.here .big{height:48px;background:var(--g2);color:var(--g);font-size:15px}
+.big svg.i{width:24px;height:24px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.row3 button{border:0;background:var(--soft);border-radius:12px;height:42px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap}
+.row3 svg.i{color:var(--g);width:18px;height:18px}
+.recent{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.recent:empty{display:none}
+#map.far .pin{padding-right:3px}#map.far .pin b{display:none}
 .recent::-webkit-scrollbar{display:none}
 .recent button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;height:38px;padding:0 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;max-width:170px}
 .recent button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -121,7 +122,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .cands button.on small{color:var(--g)}
 .cands .sub{margin:0;padding:8px 0}
 .f{display:block;margin-top:12px}.f small{display:block;color:var(--sub);font-size:13px;margin-bottom:4px}
-.f input,.f textarea,.pinrow input{width:100%;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:12px;font-size:16px;outline:none}
+.f input,.f textarea,.pinrow input{width:100%;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;outline:none}
 .f input:focus,.f textarea:focus,.pinrow input:focus{border-color:var(--g);background:var(--bg)}
 .f input.flash{animation:fl 1.2s}@keyframes fl{0%,40%{background:var(--g2);border-color:var(--g)}}
 .segs{display:flex;gap:6px;margin-top:12px}
@@ -129,7 +130,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .seg span{display:grid;place-items:center;height:44px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;font-weight:700}
 .seg input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--g);outline-offset:2px}
-.auto{display:flex;gap:8px;margin-top:14px}
+.auto{display:flex;gap:8px;margin-top:10px}
 .auto label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font-weight:700;font-size:15px;border:1.5px dashed var(--g);color:var(--g);background:var(--g2)}
 .auto label.plain{border-style:solid;border-color:var(--line);background:var(--bg);color:var(--ink)}
 .auto input,.hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -185,7 +186,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div id="near"></div>
   <label class="big" for="quickCam" tabindex="0">
     <svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-    <span><b>안내문 찍어서 저장</b><small>가게와 비번을 한 번에 채워요</small></span>
+    <span>안내문 찍어서 저장</span>
   </label>
   <div class="row3">
     <button data-h="nearby"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>주변 가게</button>
@@ -337,6 +338,7 @@ function renderHome(){
     const boxes = box('와이파이 비번', p.wifipw, 'wifipw') + box('화장실 비번', p.wcpw, 'wcpw');
     $('near').innerHTML = `<div class="near"><div class="nh"><span class="dot"></span><b>${esc(p.name)}</b><button data-h="open" data-id="${esc(p.id)}">자세히</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<small>저장된 비번이 없어요. 자세히에서 추가해 보세요.</small>'}</div>`;
   } else $('near').innerHTML = '';
+  $('home').classList.toggle('here', !!n);
   const rec = [...places].sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 8);
   $('recent').innerHTML = !n && rec.length ? rec.map(p => `<button data-h="open" data-id="${esc(p.id)}"><i style="--c:${cat(p).c}"></i><span>${esc(p.name)}</span></button>`).join('') : '';
 }
@@ -431,7 +433,7 @@ async function openDetail(id){
   const p = places.find(x => x.id === id); if (!p) return;
   curId = id; delArm = false;
   const c = cat(p);
-  const card = (label, val, key, secret) => val ? `<div class="card"><div><small>${label}${secret ? ' · 눌러서 보기' : ''}</small><div class="val${secret ? ' mask' : ''}" data-act="reveal">${esc(val)}</div></div><button class="cp" data-act="copy" data-k="${key}">복사</button></div>` : '';
+  const card = (label, val, key, secret) => val ? `<div class="card"><div><small>${label}</small><div class="val">${esc(val)}</div></div><button class="cp" data-act="copy" data-k="${key}">복사</button></div>` : '';
   const none = !p.ssid && !p.wifipw && !p.wcpw;
   const photos = p.photos || [];
   openSheet(`
@@ -446,9 +448,9 @@ async function openDetail(id){
     ${none ? '<p class="empty">저장된 비번이 없어요</p>' : ''}
     ${p.memo ? `<div class="memo">${esc(p.memo)}</div>` : ''}
     <div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}</div>
-    <p class="chk${stale(p) ? ' old' : ''}">마지막 확인 ${esc(p.checked || '-')}${stale(p) ? ' · 바뀌었을 수 있어요' : ''}</p>
+    ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}">마지막 확인 ${esc(p.checked)}${stale(p) ? ' · 바뀌었을 수 있어요' : ''}</p>` : ''}
     <div class="btns">
-      <button data-act="checked">오늘 확인함</button>
+      <button data-act="checked">지금도 맞아요</button>
       <button data-act="edit">수정</button>
       <a href="https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">길찾기</a>
     </div>
@@ -478,6 +480,10 @@ function openForm(d, quick = false){
       <h2 id="fTitle">${p.id ? '장소 수정' : '새 장소 저장'}</h2>
       ${quick ? '<h3>어느 가게인가요?</h3><div class="cands" id="cands"><p class="sub">주변 가게 찾는 중…</p></div>' : ''}
       <p class="addr" id="fAddr">${esc(p.address)}</p>
+      <div class="auto">
+        <label>${cam}${quick ? '한 장 더 찍기' : '사진으로 자동 입력'}<input type="file" id="camAuto" accept="image/*"></label>
+        <label class="plain">사진만 첨부<input type="file" id="camAdd" accept="image/*"></label>
+      </div>
       <p id="ocrStatus"></p>
       <div id="tokens"></div>
       <div class="photos" id="fPhotos"></div>
@@ -487,10 +493,6 @@ function openForm(d, quick = false){
       <label class="f"><small>와이파이 비번</small><input name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" autocapitalize="off" spellcheck="false"></label>
       <label class="f"><small>화장실 비번</small><input name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" autocapitalize="off" spellcheck="false"></label>
       <label class="f"><small>메모</small><textarea name="memo" rows="2" placeholder="예: 2층 화장실, 영수증 하단에 비번">${esc(p.memo)}</textarea></label>
-      <div class="auto">
-        <label>${cam}${quick ? '한 장 더 찍기' : '사진으로 자동 입력'}<input type="file" id="camAuto" accept="image/*"></label>
-        <label class="plain">사진만 첨부<input type="file" id="camAdd" accept="image/*"></label>
-      </div>
       <div class="btns"><button type="button" data-act="cancel">취소</button><button class="pri" type="submit">저장</button></div>
     </form>`, 'form');
   refreshFormPhotos();
@@ -652,7 +654,7 @@ $('sheet').addEventListener('click', async e => {
     case 'reveal': t.classList.toggle('show'); break;
     case 'copy': if (p) copy(p[t.dataset.k]); break;
     case 'view': { const v = $('viewer'); v.querySelector('img').src = await photoURL(t.dataset.pid); v.classList.add('on'); break; }
-    case 'checked': p.checked = today(); p.updated = Date.now(); save(); renderHome(); openDetail(p.id); toast('확인 날짜를 오늘로 바꿨어요'); break;
+    case 'checked': p.checked = today(); p.updated = Date.now(); save(); renderHome(); openDetail(p.id); toast('오늘 확인한 걸로 기록했어요'); break;
     case 'edit': openForm(p); break;
     case 'del':
       if (!delArm) { delArm = true; t.textContent = '한 번 더 누르면 삭제돼요'; t.classList.add('arm'); return; }
@@ -720,7 +722,8 @@ $('sf').addEventListener('submit', e => {
 /* ---------- 카테고리 필터 ---------- */
 function renderChips(){
   const n = k => k === 'all' ? places.length : places.filter(p => (p.cat || 'etc') === k).length;
-  $('chips').innerHTML = places.length ? [['all', '전체', ''], ...Object.entries(CATS).map(([k, c]) => [k, c.n, c.c])]
+  if (filter !== 'all' && !n(filter)) filter = 'all';
+  $('chips').innerHTML = places.length ? [['all', '전체', ''], ...Object.entries(CATS).filter(([k]) => n(k)).map(([k, c]) => [k, c.n, c.c])]
     .map(([k, label, color]) => `<button data-k="${k}" class="${filter === k ? 'on' : ''}">${color ? `<i style="--c:${color}"></i>` : ''}${label} ${n(k)}</button>`).join('') : '';
 }
 $('chips').addEventListener('click', e => {
@@ -780,6 +783,8 @@ function initMap(){
   map = new kakao.maps.Map($('map'), {center: new kakao.maps.LatLng(37.5665, 126.978), level: 4});
   ps = new kakao.maps.services.Places();
   geocoder = new kakao.maps.services.Geocoder();
+  const zoomCls = () => $('map').classList.toggle('far', map.getLevel() >= 6);
+  kakao.maps.event.addListener(map, 'zoom_changed', zoomCls); zoomCls();
   kakao.maps.event.addListener(map, 'click', e => {
     if (!addMode) { closeSheet(); return; }
     addMode = false; $('banner').classList.remove('on');
