@@ -343,6 +343,7 @@ body{background:#f6faf8;color:var(--ink)}
 .settings-row strong,.settings-link strong{font-size:13px;color:var(--sub)}.settings-link{width:100%;border:0;border-bottom:1px solid #edf2ef;background:transparent;text-align:left}.settings-link:last-child{border-bottom:0}
 .status-pill{font-size:11px;color:var(--sub);background:#f1f5f3;border-radius:20px;padding:5px 9px}.status-pill.enabled{background:#e4f7ee;color:var(--g)}
 .settings-card .pinrow{margin:6px 0 8px}.settings-foot{text-align:center;color:var(--sub);font-size:12px;margin:15px 0 4px}
+.settings-note{margin:7px 1px 2px;color:var(--sub);font-size:11px;line-height:1.5}.settings-data-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 5px;font-size:12px;color:var(--sub)}.settings-data-summary b{color:var(--ink);font-size:13px}.settings-intro{margin:12px 0 8px}.sheet:has(.settings-heading){padding-bottom:calc(120px + env(safe-area-inset-bottom))}.settings-card .pinrow input{min-width:0}
 @media(max-width:380px){.sheet{padding-left:14px;padding-right:14px}.saved-row{gap:8px}.saved-symbol{width:38px;height:38px}.detail-title h2{font-size:19px}}
 
 
@@ -940,22 +941,24 @@ function openNearby(kind){
 
 function openSettings(){
   const has = !!lsGet(PINK);
+  const photoCount = places.reduce((n,p)=>n+(p.photos||[]).length,0);
   openSheet(`
     <div class="settings-heading"><span class="eyebrow">PASS PIN · PREFERENCES</span><h2>설정</h2><p class="sub">안전하고 편리한 사용 환경을 관리하세요.</p></div>
-    <section class="settings-card"><div class="settings-row"><span class="settings-icon">▣</span><div><b>앱 잠금 (PIN)</b><small>${has ? 'PIN으로 보호 중이에요.' : 'PIN을 설정해 앱을 보호하세요.'}</small></div><span class="status-pill ${has?'enabled':''}">${has?'켜짐':'꺼짐'}</span></div>
-      <div class="pinrow"><input id="newpin" type="password" inputmode="numeric" maxlength="6" placeholder="새 PIN 4~6자리" autocomplete="off" aria-label="새 PIN"><button data-act="setpin">${has ? '변경' : '설정'}</button>${has ? '<button data-act="clearpin">끄기</button>' : ''}</div>
+    <section class="settings-card"><div class="settings-row"><span class="settings-icon">▣</span><div><b>앱 잠금 (PIN)</b><small>${has ? 'PIN으로 보호 중이에요.' : '숫자 4~6자리 PIN으로 앱을 보호하세요.'}</small></div><span class="status-pill ${has?'enabled':''}">${has?'켜짐':'꺼짐'}</span></div>
+      <div class="pinrow"><input id="newpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="${has ? '변경할 새 PIN 4~6자리' : '새 PIN 4~6자리'}" autocomplete="new-password" aria-label="새 PIN"><button data-act="setpin">${has ? '변경' : '설정'}</button>${has ? '<button data-act="clearpin">끄기</button>' : ''}</div>
+      <p class="settings-note">${has ? '새 PIN을 입력한 뒤 변경을 눌러주세요. 잠금 해제는 확인 후 진행돼요.' : 'PIN은 이 기기에 저장되며 숫자 4~6자리로 설정할 수 있어요.'}</p>
     </section>
-    <section class="settings-card"><button class="settings-link" data-act="export"><span class="settings-icon">↑</span><span><b>데이터 백업</b><small>사진을 포함해 JSON 파일로 저장</small></span><strong>›</strong></button>
-      <button class="settings-link" data-act="import"><span class="settings-icon">↓</span><span><b>데이터 복원</b><small>기존 백업 파일 불러오기</small></span><strong>›</strong></button>
+    <section class="settings-card"><div class="settings-data-summary"><b>내 저장 데이터</b><span>${places.length}곳 · 사진 ${photoCount}장</span></div>
+      <button class="settings-link" data-act="export"><span class="settings-icon">↑</span><span><b>데이터 백업</b><small>장소 정보와 사진을 JSON 파일로 저장</small></span><strong>›</strong></button>
+      <button class="settings-link" data-act="import"><span class="settings-icon">↓</span><span><b>데이터 복원</b><small>기존 백업 파일을 현재 데이터에 병합</small></span><strong>›</strong></button>
+      <p class="settings-note">복원은 기존 장소를 모두 지우지 않아요. 같은 ID의 장소는 백업 내용으로 갱신되고, 새 장소는 추가돼요.</p>
     </section>
     <section class="settings-card"><div class="settings-row"><span class="settings-icon">◉</span><div><b>테마</b><small>소프트 민트 프리미엄</small></div><strong>라이트</strong></div>
       <div class="settings-row"><span class="settings-icon">◎</span><div><b>OCR 자동 인식</b><small>사진에서 Wi-Fi 정보를 인식해요.</small></div><strong>사용 중</strong></div>
       <div class="settings-row"><span class="settings-icon">ⓘ</span><div><b>앱 정보</b><small>PassPin · 장소별 비밀번호 관리</small></div><strong>V2.0</strong></div>
     </section>
-    <p class="settings-foot">저장한 장소 ${places.length}개 · 사진 ${places.reduce((n,p)=>n+(p.photos||[]).length,0)}장</p>
-    <button class="del" data-act="intro" style="color:var(--g)">사용법 다시 보기</button>`, 'settings');
+    <button class="del settings-intro" data-act="intro" style="color:var(--g)">사용법 다시 보기</button>`, 'settings');
 }
-
 /* ---------- 시트 버튼 ---------- */
 $('sheet').addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
@@ -1031,7 +1034,7 @@ $('sheet').addEventListener('click', async e => {
       if (!/^\d{4,6}$/.test(v)) { toast('숫자 4~6자리로 입력해 주세요'); return; }
       lsSet(PINK, await hash(v)); toast('잠금을 설정했어요'); openSettings(); break;
     }
-    case 'clearpin': lsSet(PINK, null); toast('잠금을 껐어요'); openSettings(); break;
+    case 'clearpin': if (!confirm('앱 잠금을 끌까요? PIN 보호가 해제됩니다.')) return; lsSet(PINK, null); toast('앱 잠금을 껐어요'); openSettings(); break;
     case 'intro': closeSheet(); $('intro').classList.add('on'); break;
   }
 });
@@ -1145,39 +1148,33 @@ function loadKakao(){
 /* ---------- 백업 ---------- */
 const blobToURL = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
 async function exportData(){
-  toast('백업 파일을 만드는 중…');
-  const photos = [];
-  for (const p of places) for (const id of p.photos || []) {
-    try { const r = await photoGet(id); if (r) photos.push({id, placeId: p.id, data: await blobToURL(r.blob)}); } catch {}
-  }
-  const blob = new Blob([JSON.stringify({app: 'passpin', v: 2, exported: today(), places, photos})], {type: 'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `passpin-backup-${today()}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('장소와 사진을 백업 파일로 묶고 있어요…');
+  try {
+    const photos = [];
+    for (const p of places) for (const id of p.photos || []) {
+      try { const r = await photoGet(id); if (r) photos.push({id, placeId: p.id, data: await blobToURL(r.blob)}); } catch {}
+    }
+    const blob = new Blob([JSON.stringify({app: 'passpin', v: 2, exported: today(), places, photos})], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `passpin-backup-${today()}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(`백업 파일을 만들었어요 · 장소 ${places.length}곳, 사진 ${photos.length}장`);
+  } catch { toast('백업 파일을 만들지 못했어요'); }
 }
 $('imp').addEventListener('change', async e => {
-  const file = e.target.files[0]; e.target.value = '';
-  if (!file) return;
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
   try {
-    const data = JSON.parse(await file.text());
-    const arr = Array.isArray(data) ? data : data.places;
-    if (!Array.isArray(arr)) throw 0;
-    let n = 0;
-    for (const p of arr) {
-      if (!p || !p.id || typeof p.lat !== 'number' || typeof p.lng !== 'number') continue;
-      const i = places.findIndex(x => x.id === p.id);
-      if (i < 0) places.push(p); else places[i] = p;
-      n++;
-    }
-    for (const ph of data.photos || []) {
-      try { const blob = await (await fetch(ph.data)).blob(); await photoPut({id: ph.id, placeId: ph.placeId, blob}); urlCache.delete(ph.id); } catch {}
-    }
-    save(); renderPins(); renderHome(); fitAll(); openSettings(); toast(`${n}곳을 불러왔어요`);
-  } catch { toast('백업 파일을 읽지 못했어요'); }
+    const data = JSON.parse(await file.text()); const arr = Array.isArray(data) ? data : data.places;
+    if (!Array.isArray(arr)) throw new Error('invalid backup');
+    const valid = arr.filter(p => p && typeof p.id === 'string' && typeof p.lat === 'number' && typeof p.lng === 'number');
+    const photoItems = Array.isArray(data.photos) ? data.photos.filter(ph => ph && ph.id && ph.data && ph.placeId) : [];
+    if (!valid.length && !photoItems.length) throw new Error('empty backup');
+    if (!confirm(`백업 파일에서 장소 ${valid.length}곳${photoItems.length ? `, 사진 ${photoItems.length}장` : ''}을 확인했어요.\n\n현재 저장 데이터는 삭제하지 않고 병합합니다. 같은 ID의 장소는 백업 내용으로 갱신돼요. 계속할까요?`)) return;
+    let n = 0, photoN = 0;
+    for (const p of valid) { const i = places.findIndex(x => x.id === p.id); if (i < 0) places.push(p); else places[i] = p; n++; }
+    for (const ph of photoItems) { try { const blob = await (await fetch(ph.data)).blob(); await photoPut({id: ph.id, placeId: ph.placeId, blob}); urlCache.delete(ph.id); photoN++; } catch {} }
+    save(); renderPins(); renderHome(); fitAll(); openSettings(); toast(`복원 완료 · 장소 ${n}곳, 사진 ${photoN}장`);
+  } catch { toast('백업 파일을 읽지 못했어요. PassPin 백업 JSON인지 확인해 주세요.'); }
 });
-
 /* ---------- 잠금·첫 실행 ---------- */
 async function hash(v){
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bbmap:' + v));
