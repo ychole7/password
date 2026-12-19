@@ -392,6 +392,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 }
 
 /* Add flow: nearby-first chooser */
+
+.nearby-result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 2px;padding:0 2px}
+.nearby-result-head b{font-size:13px;color:#28483b}
+.nearby-result-head small{font-size:11px;color:var(--sub)}
+.nearby-place b{display:flex;align-items:center;gap:7px;min-width:0}
+.nearby-place b em{flex:none;margin-left:auto;font-size:10px;padding:3px 6px;border-radius:7px;font-style:normal;white-space:nowrap}
+.nearby-place b em.add-state{background:#e8f7ef;color:#078568;border:1px solid #cdebdc}
+.nearby-place b em.saved-state{background:#f1f5f3;color:#71817c;border:1px solid #e1eae5}
+.nearby-place.is-saved{background:#fbfdfc}
+.direct-add{position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 18px rgba(20,60,48,.06);margin-bottom:2px}
+.nearby-empty{margin-bottom:4px}
+
 .nearby-empty{padding:18px 10px 8px;text-align:center;background:#f3f9f6;border:1px dashed #d7e9df;border-radius:16px;margin-top:12px}
 .nearby-empty .empty{padding:4px 0 2px;font-weight:750;color:#294b3c}
 .nearby-empty .sub{margin:0 0 6px;font-size:12px}
@@ -875,7 +887,7 @@ function openNearby(kind){
   const codes = kind === 'all' ? Object.values(NEAR_CODES) : [NEAR_CODES[kind]];
   const tabs = [['all', '전체'], ['cafe', '카페'], ['food', '식당'], ['hotel', '숙소']]
     .map(([k, n]) => `<button data-act="nearby" data-k="${k}" class="${kind === k ? 'on' : ''}">${n}</button>`).join('');
-  const head = `<h2>주변 가게</h2><p class="sub">${myPos ? '내 위치' : '지도 가운데'}에서 500m 안, 가까운 순</p><div class="tabs">${tabs}</div>`;
+  const head = `<h2>주변 가게</h2><p class="sub">${myPos ? '내 위치' : '지도 가운데'}에서 500m 이내 · 가까운 순</p><div class="tabs">${tabs}</div>`;
   openSheet(head + '<p class="empty">불러오는 중…</p>', 'nearby');
   Promise.all(codes.map(c => new Promise(r => ps.categorySearch(c, (d, st) => r(st === kakao.maps.services.Status.OK ? d : []),
     {location: at, radius: 500, sort: kakao.maps.services.SortBy.DISTANCE}))))
@@ -883,11 +895,13 @@ function openNearby(kind){
       const res = rs.flat().sort((x, y) => (+x.distance || 0) - (+y.distance || 0));
       lastRes = res;
       const saved = new Set(places.map(p => p.kid).filter(Boolean));
-      openSheet(head + (res.length ? res.map((r, i) => {
+      const resultHead = `<div class="nearby-result-head"><b>주변 장소 ${res.length}곳</b><small>500m 이내 검색 결과</small></div>`;
+      openSheet(head + resultHead + (res.length ? res.map((r, i) => {
         const c = CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc;
-        return `<button class="li" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}${saved.has(r.id) ? '<em>저장됨</em>' : ''}</b><small>${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
-      }).join('') : '<div class="nearby-empty"><p class="empty">주변에서 상점을 찾지 못했어요.</p><p class="sub">상점 목록에 없다면 장소를 직접 등록할 수 있어요.</p></div>') +
-      '<button class="direct-add" data-act="direct-add"><span>＋</span><b>목록에 없어요 · 직접 입력</b><small>장소명과 주소를 직접 입력해 저장</small></button>', 'nearby');
+        const isSaved = saved.has(r.id);
+        return `<button class="li nearby-place ${isSaved ? 'is-saved' : ''}" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}<em class="${isSaved ? 'saved-state' : 'add-state'}">${isSaved ? '저장됨 · 상세 보기' : '＋ 등록하기'}</em></b><small>${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
+      }).join('') : '<div class="nearby-empty"><p class="empty">주변에서 장소를 찾지 못했어요.</p><p class="sub">검색 반경 안에 결과가 없어요. 장소명을 직접 입력해 등록할 수 있습니다.</p></div>') +
+      '<button class="direct-add" data-act="direct-add"><span>＋</span><b>원하는 장소가 없나요? 직접 등록</b><small>장소명과 주소를 입력해 저장</small></button>', 'nearby');
     });
 }
 
