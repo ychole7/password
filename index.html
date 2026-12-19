@@ -181,6 +181,15 @@ body{background:#f5f9f7;color:var(--ink)}
 #home{max-width:none;border-radius:26px 26px 0 0;padding:13px 16px calc(env(safe-area-inset-bottom) + 78px);box-shadow:0 -8px 28px rgba(20,60,48,.12);border:1px solid rgba(7,133,104,.06);border-bottom:0}
 .hh{margin:0 0 8px}.hl{font-size:16px;padding:7px 2px}.hl b{background:var(--g2);border-radius:9px;padding:1px 8px}
 .ib{background:var(--soft);color:var(--g);border:1px solid var(--line)}
+
+.nearby-saved{margin:0 0 8px;padding:1px 1px 3px}
+.nearby-saved>span{display:block;color:var(--sub);font-size:12px;font-weight:700;margin:0 0 6px 2px}
+.nearby-saved-list{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 4px}
+.nearby-saved-list::-webkit-scrollbar{display:none}
+.nearby-saved-list button{flex:none;max-width:190px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:7px 11px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nearby-saved-list button.on{border-color:var(--g);background:var(--g2);color:var(--g)}
+.nearby-saved-list button small{display:block;color:var(--sub);font-size:11px;font-weight:600}
+
 .near{background:linear-gradient(135deg,#087e65,#12a17d);border-radius:19px;padding:13px;margin-bottom:10px;box-shadow:0 8px 18px rgba(7,133,104,.18)}
 .nh{margin-bottom:9px}.nh b{font-size:16px}
 .nbox{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.16);border-radius:13px}
@@ -535,24 +544,29 @@ function scaled(img, max){
 const toBlob = (c, q = .78) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
 
 /* ---------- 홈 패널 ---------- */
-function nearestSaved(){
-  if (!myPos || !places.length) return null;
-  let best = null;
-  for (const p of places) { const d = dist(myPos, p); if (d <= HERE_M && (!best || d < best.d)) best = {p, d}; }
-  return best;
+function nearbySaved(){
+  if (!myPos || !places.length) return [];
+  return places.map(p => ({p, d: dist(myPos, p)})).filter(x => x.d <= HERE_M).sort((a, b) => a.d - b.d);
 }
+let selectedNearbyId = null;
 function renderHome(){
   $('hCount').textContent = places.length;
-  const n = nearestSaved();
-  if (n) {
-    const p = n.p;
+  const nearby = nearbySaved();
+  if (nearby.length) {
+    if (!nearby.some(x => x.p.id === selectedNearbyId)) selectedNearbyId = nearby[0].p.id;
+    const selected = nearby.find(x => x.p.id === selectedNearbyId) || nearby[0];
+    const p = selected.p;
     const box = (label, v, k) => v ? `<button class="nbox" data-h="copy" data-id="${esc(p.id)}" data-k="${k}"><small>${label}</small><span>${esc(v)}</span><em>눌러서 복사</em></button>` : '';
     const boxes = box('와이파이 비번', p.wifipw, 'wifipw') + box('화장실 비번', p.wcpw, 'wcpw');
-    $('near').innerHTML = `<div class="near"><div class="nh"><span class="dot"></span><b>${esc(p.name)}</b><button data-h="open" data-id="${esc(p.id)}">자세히</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<small>저장된 비번이 없어요. 자세히에서 추가해 보세요.</small>'}</div>`;
-  } else $('near').innerHTML = '';
-  $('home').classList.toggle('here', !!n);
+    const choices = nearby.length > 1 ? `<div class="nearby-saved"><span>주변 저장 장소 ${nearby.length}</span><div class="nearby-saved-list">${nearby.map(x => `<button data-h="near-pick" data-id="${esc(x.p.id)}" class="${x.p.id === p.id ? 'on' : ''}">${esc(x.p.name)} <small>${fmtD(x.d)}</small></button>`).join('')}</div></div>` : '';
+    $('near').innerHTML = `${choices}<div class="near"><div class="nh"><span class="dot"></span><b>${esc(p.name)}</b><button data-h="open" data-id="${esc(p.id)}">자세히</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<small>저장된 비번이 없어요. 자세히에서 추가해 보세요.</small>'}</div>`;
+  } else {
+    selectedNearbyId = null;
+    $('near').innerHTML = '';
+  }
+  $('home').classList.toggle('here', nearby.length > 0);
   const rec = [...places].sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 8);
-  $('recent').innerHTML = !n && rec.length ? rec.map(p => `<button data-h="open" data-id="${esc(p.id)}"><i style="--c:${cat(p).c}"></i><span>${esc(p.name)}</span></button>`).join('') : '';
+  $('recent').innerHTML = !nearby.length && rec.length ? rec.map(p => `<button data-h="open" data-id="${esc(p.id)}"><i style="--c:${cat(p).c}"></i><span>${esc(p.name)}</span></button>`).join('') : '';
 }
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--ph', $('home').offsetHeight + 'px');
@@ -567,6 +581,7 @@ document.addEventListener('click', e => {
     case 'list': openList(); break;
     case 'settings': openSettings(); break;
     case 'open': openDetail(t.dataset.id); break;
+    case 'near-pick': selectedNearbyId = t.dataset.id; renderHome(); break;
     case 'copy': { const p = places.find(x => x.id === t.dataset.id); if (p) copy(p[t.dataset.k]); break; }
     case 'nearby':
       if (myPos) openNearby('all');
