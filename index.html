@@ -204,6 +204,18 @@ body{background:#f5f9f7;color:var(--ink)}
 .bottom-nav button[data-h="tap"] .i{width:23px;height:23px;stroke-width:2.7}
 .bottom-nav button[data-h="tap"]:active{transform:scale(.96)}
 
+
+/* 지도 홈 세부 UX */
+.home-collapse{width:34px;height:30px;border:0;border-radius:10px;background:var(--soft);color:var(--sub);font-size:20px;line-height:1}
+#home.compact{padding-top:7px;padding-bottom:calc(env(safe-area-inset-bottom) + 78px)}
+#home.compact #near,#home.compact #recent{display:none}
+#home.compact .hh{margin-bottom:0}
+#home.compact .home-collapse{transform:rotate(180deg)}
+.pin{max-width:118px;font-size:11px}
+.pin b{min-width:0}
+.pin.selected{max-width:180px;border-color:var(--g);box-shadow:0 5px 16px rgba(7,133,104,.28);z-index:8}
+.pin.selected b{display:block!important}
+
 .pin{border:1px solid rgba(7,133,104,.12);box-shadow:0 4px 12px rgba(20,60,48,.18);padding:4px 11px 4px 4px}
 .sheet{border-radius:26px 26px 0 0;box-shadow:0 -10px 32px rgba(20,60,48,.16);padding:8px 20px calc(env(safe-area-inset-bottom) + 24px)}
 .grab{background:#dce8e2}.sheet h2{font-size:23px;letter-spacing:-.04em;margin:2px 0 7px}.sheet h3{color:#64766f;font-size:13px}
@@ -431,6 +443,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div id="home">
   <div class="hh">
     <button class="hl" data-h="list">저장한 곳 <b id="hCount">0</b> ›</button>
+    <button class="home-collapse" data-h="home-collapse" aria-label="지도 패널 접기" aria-expanded="true">⌄</button>
   </div>
   <div id="near"></div>
   <div class="recent" id="recent"></div>
@@ -502,7 +515,7 @@ const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSt
 
 let places = load();
 let map = null, ps = null, geocoder = null, overlays = [], meOv = null, myPos = null;
-let addMode = false, curId = null, draft = null, delArm = false, lastRes = [], lastCands = [], filter = 'all', lastField = 'wifipw', ocrWorker = null;
+let addMode = false, curId = null, draft = null, delArm = false, lastRes = [], lastCands = [], filter = 'all', lastField = 'wifipw', ocrWorker = null, selectedPinId = null;
 
 function load(){ try { const a = JSON.parse(lsGet(LS)); return Array.isArray(a) ? a : []; } catch { return []; } }
 function save(){ if (!lsSet(LS, JSON.stringify(places))) toast('저장에 실패했어요'); }
@@ -604,6 +617,7 @@ document.addEventListener('click', e => {
   if (!t || !t.closest('#home, .bottom-nav')) return;
   switch (t.dataset.h) {
     case 'home': closeSheet(); break;
+    case 'home-collapse': { const compact = $('home').classList.toggle('compact'); t.setAttribute('aria-expanded', String(!compact)); t.setAttribute('aria-label', compact ? '지도 패널 펼치기' : '지도 패널 접기'); t.textContent = compact ? '⌃' : '⌄'; break; }
     case 'list': openList(); break;
     case 'settings': openSettings(); break;
     case 'open': openDetail(t.dataset.id); break;
@@ -1045,10 +1059,10 @@ function renderPins(){
   overlays.forEach(o => o.setMap(null));
   overlays = visible().map(p => {
     const el = document.createElement('button');
-    el.className = 'pin';
+    el.className = 'pin' + (p.id === selectedPinId ? ' selected' : '');
     el.style.setProperty('--c', cat(p).c);
     el.innerHTML = `<span>${cat(p).s}</span><b>${esc(p.name)}</b>`;
-    el.addEventListener('click', ev => { ev.stopPropagation(); openDetail(p.id); });
+    el.addEventListener('click', ev => { ev.stopPropagation(); selectedPinId = p.id; renderPins(); openDetail(p.id); });
     const o = new kakao.maps.CustomOverlay({position: new kakao.maps.LatLng(p.lat, p.lng), content: el, yAnchor: 1, clickable: true});
     o.setMap(map);
     return o;
