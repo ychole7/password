@@ -311,6 +311,7 @@ body{background:#f6faf8;color:var(--ink)}
 .memo{background:#f2f8f5;border:1px solid #e6efeb;border-radius:15px;line-height:1.65}
 .photos{margin-top:8px}.ph{width:94px;height:94px;border-radius:14px}.photo-add{font-size:30px;color:var(--g);background:#eaf8f2;border:1px dashed #b6e6d3}
 .saved-list{display:grid;gap:8px;margin-top:12px}
+.list-filter-label{font-size:11px;color:var(--sub);font-weight:750;margin:2px 0 5px}.list-categories{margin-bottom:10px}.list-categories button{display:flex;align-items:center;gap:6px}.list-categories button i{width:8px;height:8px;border-radius:50%;background:var(--c)}.list-info-label{margin-top:2px}.list-sort{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 2px;color:var(--sub);font-size:12px;font-weight:650}.list-sort select{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:7px 10px;font-size:12px;font-weight:700}.saved-list{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .list-heading{display:flex;align-items:center;justify-content:space-between}
 .eyebrow{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--g)}
 .list-heading h2,.settings-heading h2{margin:3px 0 10px}
@@ -868,29 +869,47 @@ function updateTokenHint(){ const h = $('tokHint'); if (h) h.textContent = `누�
 /* ---------- 목록·주변·설정 ---------- */
 function openList(){
   const base = basePos();
-  const arr = visible().map(p => ({p, d: base ? dist(base, p) : 0})).sort((a, b) => a.d - b.d);
-  const rows = items => items.length ? items.map(({p,d}) => `<button class="saved-row" data-act="open" data-id="${esc(p.id)}"><span class="saved-symbol" style="--c:${cat(p).c}">${cat(p).s}</span><span class="saved-copy"><b>${esc(p.name)}</b><small>${cat(p).n} · ${[p.ssid && 'Wi-Fi',p.wcpw && '화장실'].filter(Boolean).join(', ') || '장소 정보'}</small></span><span class="saved-distance">${base ? fmtD(d) : ''}</span><span class="saved-star">${p.favorite ? '★' : '›'}</span></button>`).join('') : '<p class="empty">저장된 장소가 없어요. 지도에서 장소를 추가해 보세요.</p>';
+  const arr = visible().map(p => ({p, d: base ? dist(base, p) : 0}));
+  const rows = items => items.length ? items.map(({p,d}) => `<button class="saved-row" data-act="open" data-id="${esc(p.id)}"><span class="saved-symbol" style="--c:${cat(p).c}">${cat(p).s}</span><span class="saved-copy"><b>${esc(p.name)}</b><small>${cat(p).n} · ${[p.ssid && 'Wi-Fi',p.wcpw && '화장실'].filter(Boolean).join(', ') || '장소 정보'}</small></span><span class="saved-distance">${base ? fmtD(d) : ''}</span><span class="saved-star">${p.favorite ? '★' : '›'}</span></button>`).join('') : '<p class="empty">조건에 맞는 장소가 없어요.</p>';
   openSheet(`
-    <div class="list-heading"><div><span class="eyebrow">YOUR PLACES</span><h2>저장 목록 <span class="cnt">${arr.length}</span></h2></div><button class="ib" data-act="close" aria-label="닫기">×</button></div>
+    <div class="list-heading"><div><span class="eyebrow">YOUR PLACES</span><h2>저장 목록 <span class="cnt">${arr.length}</span></h2></div></div>
     <label class="list-search"><span>⌕</span><input id="listSearch" type="search" placeholder="장소 이름, 메모 검색"></label>
-    <div class="tabs list-filters"><button class="on" data-list-filter="all">전체</button><button data-list-filter="wifi">Wi-Fi</button><button data-list-filter="wc">화장실</button><button data-list-filter="etc">기타</button></div>
-    <div class="saved-list" id="savedRows">${rows(arr)}</div>`, 'list');
-  const input = $('listSearch'), box = $('savedRows');
-  let active = 'all';
+    <div class="list-filter-label">장소 종류</div>
+    <div class="tabs list-filters list-categories">
+      <button class="on" data-list-cat="all">전체 ${arr.length}</button>
+      ${Object.entries(CATS).map(([k,c]) => [k,c,arr.filter(x => (x.p.cat || 'etc') === k).length]).filter(x => x[2] > 0).map(([k,c,n]) => `<button data-list-cat="${k}"><i style="--c:${c.c}"></i>${c.n} ${n}</button>`).join('')}
+    </div>
+    <div class="list-filter-label list-info-label">보유 정보</div>
+    <div class="tabs list-filters list-info-filters"><button class="on" data-list-filter="all">전체</button><button data-list-filter="wifi">Wi-Fi</button><button data-list-filter="wc">화장실</button><button data-list-filter="etc">기타 정보 없음</button></div>
+    <div class="list-sort"><span>정렬</span><select id="listSort" aria-label="장소 정렬"><option value="distance">가까운 순</option><option value="recent">최근 수정순</option><option value="name">이름순</option></select></div>
+    <div class="saved-list" id="savedRows">${rows([...arr].sort((a,b)=>a.d-b.d))}</div>`, 'list');
+  const input = $('listSearch'), box = $('savedRows'), sort = $('listSort');
+  let activeInfo = 'all', activeCat = 'all';
   const update = () => {
     const q = input.value.trim().toLowerCase();
-    const filtered = arr.filter(({p}) => {
+    let filtered = arr.filter(({p}) => {
       const match = !q || [p.name,p.address,p.memo,p.ssid].join(' ').toLowerCase().includes(q);
-      const kind = active === 'all' || (active === 'wifi' && (p.ssid || p.wifipw)) || (active === 'wc' && p.wcpw) || (active === 'etc' && !p.ssid && !p.wifipw && !p.wcpw);
-      return match && kind;
+      const info = activeInfo === 'all' || (activeInfo === 'wifi' && (p.ssid || p.wifipw)) || (activeInfo === 'wc' && p.wcpw) || (activeInfo === 'etc' && !p.ssid && !p.wifipw && !p.wcpw);
+      const category = activeCat === 'all' || (p.cat || 'etc') === activeCat;
+      return match && info && category;
     });
+    if (sort.value === 'recent') filtered.sort((a,b) => (+b.p.updated || +b.p.created || 0) - (+a.p.updated || +a.p.created || 0));
+    else if (sort.value === 'name') filtered.sort((a,b) => (a.p.name || '').localeCompare(b.p.name || '', 'ko'));
+    else filtered.sort((a,b) => a.d-b.d);
     box.innerHTML = rows(filtered);
   };
   input.addEventListener('input', update);
-  document.querySelector('.list-filters').addEventListener('click', e => {
+  sort.addEventListener('change', update);
+  document.querySelector('.list-categories').addEventListener('click', e => {
+    const b=e.target.closest('[data-list-cat]'); if(!b)return;
+    activeCat=b.dataset.listCat;
+    document.querySelectorAll('.list-categories button').forEach(x=>x.classList.toggle('on',x===b));
+    update();
+  });
+  document.querySelector('.list-info-filters').addEventListener('click', e => {
     const b=e.target.closest('[data-list-filter]'); if(!b)return;
-    active=b.dataset.listFilter;
-    document.querySelectorAll('.list-filters button').forEach(x=>x.classList.toggle('on',x===b));
+    activeInfo=b.dataset.listFilter;
+    document.querySelectorAll('.list-info-filters button').forEach(x=>x.classList.toggle('on',x===b));
     update();
   });
 }
