@@ -107,6 +107,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ph{flex:none;position:relative;width:86px;height:86px;border-radius:12px;overflow:hidden;background:var(--soft);border:0;padding:0}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .rm{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:1}
+.search-add-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}.search-add-head h3{margin:0}.search-add-head button{border:0;border-radius:10px;background:var(--g2);color:var(--g);padding:8px 11px;font-size:12px;font-weight:750}.search-place{position:relative;padding-right:8px}.search-place b{display:flex;align-items:center;justify-content:space-between;gap:8px}.search-place em{flex:none;font-size:11px;font-style:normal;font-weight:700}.search-place .saved-state{color:var(--sub)}.search-place .add-state{color:var(--g)}.search-distance{color:var(--g);font-size:11px;font-weight:700}
 .li{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;min-height:56px}
 .li b{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .li small{color:var(--sub);font-size:13px;flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1060,12 +1061,19 @@ $('sf').addEventListener('submit', e => {
   const show = res => {
     lastRes = res;
     const saved = new Set(places.map(p => p.kid).filter(Boolean));
+    const distanceLabel = p => {
+      if (!myPos) return '';
+      return fmtD(dist(myPos, p));
+    };
     openSheet(`
       <h2>검색 결과</h2>
-      ${mine.length ? `<h3>저장한 곳</h3>${mine.map(p => `<button class="li" data-act="open" data-id="${esc(p.id)}"><i style="--c:${cat(p).c}">${cat(p).s}</i><b>${esc(p.name)}</b><small>${esc(p.address || '')}</small></button>`).join('')}` : ''}
-      <h3>새로 추가하기</h3>
-      ${res.length ? res.map((r, i) => `<button class="li col" data-act="pick" data-i="${i}"><b>${esc(r.place_name)}${saved.has(r.id) ? '<em>저장됨</em>' : ''}</b><small>${esc(r.road_address_name || r.address_name)}</small></button>`).join('')
-        : '<p class="empty">검색 결과가 없어요</p>'}`, 'search');
+      ${mine.length ? `<h3>저장한 장소 ${mine.length}곳</h3>${mine.map(p => `<button class="li search-place" data-act="open" data-id="${esc(p.id)}"><i style="--c:${cat(p).c}">${cat(p).s}</i><b>${esc(p.name)}<em class="saved-state">저장됨 · 상세 보기</em></b><small>${esc(p.address || '')}</small><small class="search-distance">${distanceLabel(p)}</small></button>`).join('')}` : ''}
+      <div class="search-add-head"><h3>주변 장소 검색 결과</h3><button data-act="direct-add">＋ 직접 등록</button></div>
+      ${res.length ? res.map((r, i) => {
+        const isSaved = saved.has(r.id);
+        const d = r.distance ? fmtD(+r.distance) : '';
+        return `<button class="li search-place ${isSaved ? 'is-saved' : ''}" data-act="pick" data-i="${i}"><i style="--c:${(CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc).c}">${(CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc).s}</i><b>${esc(r.place_name)}<em class="${isSaved ? 'saved-state' : 'add-state'}">${isSaved ? '저장됨 · 상세 보기' : '장소 선택'}</em></b><small>${esc(r.road_address_name || r.address_name || '')}</small><small class="search-distance">${d}</small></button>`;
+      }).join('') : '<p class="empty">검색 결과가 없어요. 장소명을 확인하거나 직접 등록해 주세요.</p>'}`, 'search');
   };
   if (!ps) { show([]); return; }
   ps.keywordSearch(q, (data, st) => show(st === kakao.maps.services.Status.OK ? data : []), {location: map.getCenter()});
