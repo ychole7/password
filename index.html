@@ -132,6 +132,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .seg span{display:grid;place-items:center;height:44px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;font-weight:700}
 .seg input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--g);outline-offset:2px}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.seg span{height:48px}.secret-input{display:flex;align-items:center;gap:7px}.secret-input input{min-width:0;flex:1}.secret-input button{flex:none;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--g);font-size:12px;font-weight:750}.secret-input button[aria-pressed="true"]{background:var(--g2);border-color:#b8e6d4}.place-form .form-actions{padding-bottom:calc(18px + env(safe-area-inset-bottom))}.place-form{scroll-margin-bottom:24px}
 .auto{display:flex;gap:8px;margin-top:10px}
 .auto label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font-weight:700;font-size:15px;border:1.5px dashed var(--g);color:var(--g);background:var(--g2)}
 .auto label.plain{border-style:solid;border-color:var(--line);background:var(--bg);color:var(--ink)}
@@ -758,11 +759,11 @@ function openForm(d, quick = false){
         <div class="field-caption">카테고리</div><div class="segs">${segs}</div>
       </div>
       <div class="form-section"><div class="block-title">비밀번호 정보</div>
-        <label class="f"><small>Wi-Fi 이름 (선택)</small><input name="ssid" data-f="ssid" value="${esc(p.ssid)}" autocapitalize="off" spellcheck="false"></label>
-        <label class="f"><small>Wi-Fi 비밀번호</small><input name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" autocapitalize="off" spellcheck="false"></label>
-        <label class="f"><small>화장실 비밀번호</small><input name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" autocapitalize="off" spellcheck="false"></label>
+        <label class="f"><small>Wi-Fi 이름 (선택)</small><input name="ssid" data-f="ssid" value="${esc(p.ssid)}" placeholder="예: Cafe_Guest" autocapitalize="off" spellcheck="false"></label>
+        <label class="f"><small>Wi-Fi 비밀번호</small><span class="secret-input"><input type="password" name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" placeholder="Wi-Fi 접속 비밀번호" autocapitalize="off" spellcheck="false"><button type="button" data-act="toggle-form-secret" aria-label="Wi-Fi 비밀번호 보기" aria-pressed="false">보기</button></span></label>
+        <label class="f"><small>화장실 비밀번호</small><span class="secret-input"><input type="password" name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" placeholder="예: 1234#" autocapitalize="off" spellcheck="false"><button type="button" data-act="toggle-form-secret" aria-label="화장실 비밀번호 보기" aria-pressed="false">보기</button></span></label>
       </div>
-      <div class="form-section"><div class="block-title">메모 및 사진</div>
+      <div class="form-section"><div class="block-title">메모</div>
         <label class="f"><small>메모</small><textarea name="memo" rows="3" placeholder="예: 2층 화장실, 카운터에 문의">${esc(p.memo)}</textarea></label>
       </div>
       <div class="btns form-actions"><button type="button" data-act="cancel">취소</button><button class="pri" type="submit">저장하기</button></div>
@@ -980,6 +981,15 @@ $('sheet').addEventListener('click', async e => {
       break;
     case 'close': closeSheet(); break;
     case 'copy-credential': { const key = t.dataset.key; if (['wifipw','wcpw'].includes(key) && p[key]) copy(p[key]); break; }
+    case 'toggle-form-secret': {
+      const inp = t.parentElement.querySelector('input');
+      const showing = t.getAttribute('aria-pressed') === 'true';
+      inp.type = showing ? 'password' : 'text';
+      t.setAttribute('aria-pressed', String(!showing));
+      t.textContent = showing ? '보기' : '숨기기';
+      t.setAttribute('aria-label', showing ? '비밀번호 보기' : '비밀번호 숨기기');
+      break;
+    }
     case 'reveal': {
       const value = t.parentElement.parentElement.querySelector('.val');
       const showing = t.getAttribute('aria-pressed') === 'true';
