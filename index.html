@@ -824,6 +824,21 @@ function fill(vals){
   return n;
 }
 
+function enhanceForOCR(img){
+  const src = scaled(img, 2400), c = document.createElement('canvas');
+  c.width = src.width; c.height = src.height;
+  const x = c.getContext('2d', {willReadFrequently:true});
+  x.drawImage(src, 0, 0);
+  const frame = x.getImageData(0, 0, c.width, c.height), p = frame.data;
+  for (let i=0; i<p.length; i+=4) {
+    const gray = .299*p[i] + .587*p[i+1] + .114*p[i+2];
+    const v = Math.max(0, Math.min(255, (gray - 128) * 1.35 + 128));
+    p[i] = p[i+1] = p[i+2] = v;
+  }
+  x.putImageData(frame, 0, 0);
+  return c;
+}
+
 async function recognize(img){
   status('QR 코드 찾는 중…');
   try {
@@ -843,10 +858,24 @@ async function recognize(img){
       logger: m => { if (m.status === 'recognizing text') status(`글자 읽는 중 ${Math.round(m.progress * 100)}%`); }
     });
   }
-  const {data: {text}} = await ocrWorker.recognize(scaled(img, 1800));
-  const got = fill(parseText(text));
+  status('원본 이미지 분석 중…');
+  const first = await ocrWorker.recognize(scaled(img, 1800));
+  let bestText = first.data.text || '';
+  let best = parseText(bestText);
+  status('선명도 보정 이미지도 확인 중…');
+  try {
+    const second = await ocrWorker.recognize(enhanceForOCR(img));
+    const parsed = parseText(second.data.text || '');
+    if ((!best.ssid || /^\\d+$/.test(best.ssid)) && parsed.ssid && !/^\\d+$/.test(parsed.ssid)) {
+      best = {...best, ssid: parsed.ssid};
+      bestText = second.data.text;
+    }
+    if (!best.wifipw && parsed.wifipw) best.wifipw = parsed.wifipw;
+    if (!best.wcpw && parsed.wcpw) best.wcpw = parsed.wcpw;
+  } catch {}
+  const got = fill(best);
   status(got.length ? `${got.join(', ')}을(를) 채웠어요. 틀리면 아래 글자를 눌러 고쳐 주세요.` : '비번을 찾지 못했어요. 아래 글자를 눌러 넣어 주세요.');
-  showTokens(text);
+  showTokens(bestText);
 }
 
 function parseWifiQR(s){
