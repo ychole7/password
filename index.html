@@ -857,7 +857,7 @@ function parseWifiQR(s){
 function parseText(text){
   const out = {};
   const lines = text.split(/\n/).map(l => l.replace(/[：]/g, ':').replace(/\s+/g, ' ').trim()).filter(Boolean);
-  const clean = v => (v || '').replace(/^[\s:：=\-]+|[\s|]+$/g, '').trim();
+  const clean = v => (v || '').replace(/^[\s:：=\-()]+|[\s|()]+$/g, '').trim();
   const valid = (v, kind) => {
     v = clean(v).replace(/^(?:이름|name|비밀번호|password|ssid)\s*/i, '').trim();
     if (!v || /^(?:이용|안내|카페|guest wifi|wifi|wi-fi|ssid|password|비밀번호|이름|pass|pin|cafe)$/i.test(v)) return '';
@@ -879,8 +879,8 @@ function parseText(text){
     }
     return '';
   };
-  const idLabel = /(?:wi\s*-?\s*fi\s*(?:name|이름)?|ssid\s*(?:name|이름)?|와이파이\s*(?:이름|명)?|네트워크\s*(?:이름|명)?)/i;
-  const pwLabel = /(?:wi\s*-?\s*fi\s*)?(?:비밀\s*번호|비번|암호|패스워드|password|p\s*\/\s*w|key)\b?/i;
+  const idLabel = /(?:wi\s*-?\s*fi\s*(?:name|이름)?\s*(?:\(\s*ssid\s*\))?|ssid\s*(?:name|이름)?|와이파이\s*(?:이름|명)?|네트워크\s*(?:이름|명)?)/i;
+  const pwLabel = /(?:wi\s*-?\s*fi\s*)?(?:비밀\s*번호|비번|암호|패스워드|\bpassword\b|\bp\s*\/\s*w\b|\bkey\b)/i;
   const wcLabel = /(화장실|toilet|restroom|\bwc\b|도어락)/i;
   for (let i=0; i<lines.length; i++) {
     const l = lines[i];
