@@ -359,6 +359,16 @@ body{background:#f6faf8;color:var(--ink)}
 .capture-tile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .capture-tile.secondary{background:#fff;border-color:var(--line);color:#6f9284}
 .form-section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.form-heading{padding:12px 2px 8px}
+.form-heading h2{letter-spacing:-.035em}
+.form-section>.block-title{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;color:#24483a}
+.form-optional{font-size:11px;font-weight:600;color:var(--sub)}
+.f input,.f textarea{transition:border-color .16s,background .16s,box-shadow .16s}
+.f input:focus,.f textarea:focus{box-shadow:0 0 0 3px rgba(20,128,106,.09)}
+.secret-input button{min-width:54px}
+.form-actions{gap:10px}
+.form-actions button{height:52px;border-radius:15px}
+.form-actions .pri{box-shadow:0 5px 13px rgba(20,128,106,.17)}
 .field-caption{font-size:13px;color:var(--sub);margin:12px 0 5px}
 .segs{gap:6px;flex-wrap:wrap}.seg{min-width:calc(33.333% - 5px)}.seg span{height:40px;border-radius:12px;background:#fff}
 .seg input:checked+span{background:var(--g2);border-color:#a9dfca;color:var(--g)}
@@ -778,7 +788,7 @@ function openForm(d, quick = false){
   const qr = '<svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>';
   openSheet(`
     <form id="pf" autocomplete="off" class="place-form">
-      <div class="form-heading"><div><span class="eyebrow">PASS PIN · PLACE</span><h2 id="fTitle">${p.id ? '장소 정보 수정' : '새 장소 추가'}</h2><p class="sub">장소에 필요한 정보를 안전하게 보관하세요.</p></div></div>
+      <div class="form-heading"><div><span class="eyebrow">PASS PIN · PLACE</span><h2 id="fTitle">${p.id ? '장소 정보 수정' : '새 장소 추가'}</h2><p class="sub">장소와 접속 정보를 입력해 보관하세요.</p></div></div>
       ${quick ? '<h3>주변 장소 선택</h3><div class="cands" id="cands"><p class="sub">주변 장소 찾는 중…</p></div>' : ''}
       <p class="addr form-address" id="fAddr">${esc(p.address)}</p>
       <div class="photos" id="fPhotos"></div>
@@ -786,10 +796,10 @@ function openForm(d, quick = false){
         <label class="f"><small>장소 이름</small><input name="name" required value="${esc(p.name)}" placeholder="예: 동네 카페"></label>
         <div class="field-caption">카테고리</div><div class="segs">${segs}</div>
       </div>
-      <div class="form-section"><div class="block-title">비밀번호 정보</div>
+      <div class="form-section"><div class="block-title">접속 정보 <small class="form-optional">필요한 항목만 입력하세요</small></div>
         <label class="f"><small>Wi-Fi 이름 (선택)</small><input name="ssid" data-f="ssid" value="${esc(p.ssid)}" placeholder="예: Cafe_Guest" autocapitalize="off" spellcheck="false"></label>
-        <label class="f"><small>Wi-Fi 비밀번호</small><span class="secret-input"><input type="password" name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" placeholder="Wi-Fi 접속 비밀번호" autocapitalize="off" spellcheck="false"><button type="button" data-act="toggle-form-secret" aria-label="Wi-Fi 비밀번호 보기" aria-pressed="false">보기</button></span></label>
-        <label class="f"><small>화장실 비밀번호</small><span class="secret-input"><input type="password" name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" placeholder="예: 1234#" autocapitalize="off" spellcheck="false"><button type="button" data-act="toggle-form-secret" aria-label="화장실 비밀번호 보기" aria-pressed="false">보기</button></span></label>
+        <label class="f"><small>Wi-Fi 비밀번호 (선택)</small><span class="secret-input"><input type="password" name="wifipw" data-f="wifipw" value="${esc(p.wifipw)}" placeholder="비밀번호 입력" autocapitalize="off" spellcheck="false"><button type="button" data-act="toggle-form-secret" aria-label="Wi-Fi 비밀번호 보기" aria-pressed="false">보기</button></span></label>
+        <label class="f"><small>화장실 비밀번호 (선택)</small><span class="secret-input"><input type="password" name="wcpw" data-f="wcpw" value="${esc(p.wcpw)}" placeholder="예: 1234#" autocapitalize="off" spellcheck="false"><button type="button" data-act="toggle-form-secret" aria-label="화장실 비밀번호 보기" aria-pressed="false">보기</button></span></label>
       </div>
       <div class="form-section"><div class="block-title">메모</div>
         <label class="f"><small>메모</small><textarea name="memo" rows="3" placeholder="예: 2층 화장실, 카운터에 문의">${esc(p.memo)}</textarea></label>
