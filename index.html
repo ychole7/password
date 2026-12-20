@@ -133,6 +133,12 @@ button.li.search-place>b{grid-column:2/4;grid-row:1;display:block;flex:none;widt
 button.li.search-place>b em{display:inline-block;vertical-align:middle;margin:0 0 2px 7px;white-space:nowrap}
 button.li.search-place>small:nth-of-type(1){grid-column:2;grid-row:2;display:block;flex:none;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.li.search-place>small.search-distance{grid-column:3;grid-row:2;display:block;flex:none;max-width:none;white-space:nowrap;text-align:right}
+button.li.nearby-place{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:3px;align-items:center;padding:12px 2px;min-width:0;text-align:left}
+button.li.nearby-place>i{grid-column:1;grid-row:1/3}
+button.li.nearby-place>b{grid-column:2/4;grid-row:1;display:block;flex:none;width:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.li.nearby-place>b em{display:inline-block;vertical-align:middle;margin:0 0 2px 7px;white-space:nowrap}
+button.li.nearby-place>small.nearby-address{grid-column:2;grid-row:2;display:block;flex:none;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}
+button.li.nearby-place>small.nearby-distance{grid-column:3;grid-row:2;display:block;flex:none;max-width:none;white-space:nowrap;text-align:right;color:var(--sub)}
 
 .li em{font-style:normal;font-size:11px;color:var(--g);border:1px solid var(--g);border-radius:5px;padding:0 5px;margin-left:6px}
 .cnt{color:var(--g)}
@@ -1030,7 +1036,7 @@ function openNearby(kind){
       openSheet(head + resultHead + (res.length ? res.map((r, i) => {
         const c = CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc;
         const isSaved = saved.has(r.id);
-        return `<button class="li nearby-place ${isSaved ? 'is-saved' : ''}" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}<em class="${isSaved ? 'saved-state' : 'add-state'}">${isSaved ? '저장됨 · 상세 보기' : '＋ 등록하기'}</em></b><small>${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
+        return `<button class="li nearby-place ${isSaved ? 'is-saved' : ''}" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}<em class="${isSaved ? 'saved-state' : 'add-state'}">${isSaved ? '저장됨 · 상세 보기' : '＋ 등록하기'}</em></b><small class="nearby-address">${esc(r.road_address_name || r.address_name || '')}</small><small class="nearby-distance">${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
       }).join('') : '<div class="nearby-empty"><p class="empty">주변에서 장소를 찾지 못했어요. 장소 이름으로 검색해 보세요.</p><p class="sub">검색 반경 안에 결과가 없어요. 장소명을 직접 입력해 등록할 수 있습니다.</p></div>') +
       '<button class="direct-add" data-act="direct-add"><span>＋</span><b>원하는 장소가 없나요? 직접 등록</b><small>장소명과 주소를 입력해 저장</small></button>', 'nearby');
     });
