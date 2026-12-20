@@ -34,15 +34,15 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .logo svg{width:18px;height:18px}
 .top input{flex:1;border:0;background:none;font-size:16px;padding:13px 8px;outline:none;min-width:0}
 .top button{border:0;background:none;padding:0 14px;height:50px;color:var(--g);font-weight:700}
-.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 18px 6px 0;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:0;background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.14);border-radius:20px;height:36px;padding:0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chips button{flex:none;scroll-snap-align:start;border:0;background:var(--bg);box-shadow:0 1px 6px rgba(0,0,0,.14);border-radius:20px;height:36px;padding:0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
 .chips button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .chips button.on{background:var(--ink);color:var(--bg)}
 #banner{display:none;margin-top:8px;background:var(--g);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;box-shadow:var(--sh)}
 #banner.on{display:flex}
 #banner button{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:10px;height:36px;padding:0 14px}
-#bLoc{position:fixed;right:12px;bottom:calc(var(--ph) - 6px);z-index:12;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);box-shadow:var(--sh);display:grid;place-items:center}
+#bLoc{position:fixed;right:14px;bottom:calc(var(--ph) + 12px);z-index:14;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);box-shadow:var(--sh);display:grid;place-items:center}
 
 /* 하단 홈 패널 */
 #home{position:fixed;left:0;right:0;bottom:0;z-index:15;max-width:640px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.14);padding:12px 16px calc(env(safe-area-inset-bottom) + 14px)}
@@ -1095,7 +1095,7 @@ function renderPins(){
     el.style.setProperty('--c', cat(p).c);
     el.innerHTML = `<span>${cat(p).s}</span><b>${esc(p.name)}</b>`;
     el.addEventListener('click', ev => { ev.stopPropagation(); selectedPinId = p.id; renderPins(); openDetail(p.id); });
-    const o = new kakao.maps.CustomOverlay({position: new kakao.maps.LatLng(p.lat, p.lng), content: el, yAnchor: 1, clickable: true});
+    const o = new kakao.maps.CustomOverlay({position: new kakao.maps.LatLng(p.lat, p.lng), content: el, yAnchor: 1, zIndex: p.id === selectedPinId ? 8 : 6, clickable: true});
     o.setMap(map);
     return o;
   });
