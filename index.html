@@ -472,7 +472,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <div id="home">
   <div class="hh">
-    <button class="hl" data-h="list">저장한 곳 <b id="hCount">0</b> ›</button>
+    <button class="hl" data-h="list">저장한 장소 <b id="hCount">0</b> ›</button>
     <button class="home-collapse" data-h="home-collapse" aria-label="지도 패널 접기" aria-expanded="true">⌄</button>
   </div>
   <div id="near"></div>
@@ -627,8 +627,8 @@ function renderHome(){
     const p = selected.p;
     const box = (label, v, k) => v ? `<button class="nbox" data-h="copy" data-id="${esc(p.id)}" data-k="${k}"><small>${label}</small><span>${esc(v)}</span><em>눌러서 복사</em></button>` : '';
     const boxes = box('와이파이 비번', p.wifipw, 'wifipw') + box('화장실 비번', p.wcpw, 'wcpw');
-    const choices = nearby.length > 1 ? `<div class="nearby-saved"><span>주변 저장 장소 ${nearby.length}</span><div class="nearby-saved-list">${nearby.map(x => `<button data-h="near-pick" data-id="${esc(x.p.id)}" class="${x.p.id === p.id ? 'on' : ''}">${esc(x.p.name)} <small>${fmtD(x.d)}</small></button>`).join('')}</div></div>` : '';
-    $('near').innerHTML = `${choices}<div class="near"><div class="nh"><span class="dot"></span><b>${esc(p.name)}</b><button data-h="open" data-id="${esc(p.id)}">자세히</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<small>저장된 비번이 없어요. 자세히에서 추가해 보세요.</small>'}</div>`;
+    const choices = nearby.length > 1 ? `<div class="nearby-saved"><span>주변에 저장한 장소 ${nearby.length}</span><div class="nearby-saved-list">${nearby.map(x => `<button data-h="near-pick" data-id="${esc(x.p.id)}" class="${x.p.id === p.id ? 'on' : ''}">${esc(x.p.name)} <small>${fmtD(x.d)}</small></button>`).join('')}</div></div>` : '';
+    $('near').innerHTML = `${choices}<div class="near"><div class="nh"><span class="dot"></span><b>${esc(p.name)}</b><button data-h="open" data-id="${esc(p.id)}">자세히</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<small>저장된 비밀번호가 없어요. ‘자세히’에서 정보를 추가해 보세요.</small>'}</div>`;
   } else {
     selectedNearbyId = null;
     $('near').innerHTML = '';
@@ -953,7 +953,7 @@ function openList(){
   const arr = visible().map(p => ({p, d: base ? dist(base, p) : 0}));
   const rows = items => items.length ? items.map(({p,d}) => `<button class="saved-row" data-act="open" data-id="${esc(p.id)}"><span class="saved-symbol" style="--c:${cat(p).c}">${cat(p).s}</span><span class="saved-copy"><b>${esc(p.name)}</b><small>${cat(p).n} · ${[p.ssid && 'Wi-Fi',p.wcpw && '화장실'].filter(Boolean).join(', ') || '장소 정보'}</small></span><span class="saved-distance">${base ? fmtD(d) : ''}</span><span class="saved-star">${p.favorite ? '★' : '›'}</span></button>`).join('') : '<p class="empty">조건에 맞는 장소가 없어요.</p>';
   openSheet(`
-    <div class="list-heading"><div><span class="eyebrow">YOUR PLACES</span><h2>저장 목록 <span class="cnt">${arr.length}</span></h2></div></div>
+    <div class="list-heading"><div><span class="eyebrow">YOUR PLACES</span><h2>저장한 장소 <span class="cnt">${arr.length}</span></h2></div></div>
     <label class="list-search"><span>⌕</span><input id="listSearch" type="search" placeholder="장소 이름, 메모 검색"></label>
     <div class="list-filter-label">장소 종류</div>
     <div class="tabs list-filters list-categories">
