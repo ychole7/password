@@ -479,11 +479,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="cover" id="intro">
   <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M12 18h3"/></svg></span>
   <h1>PassPin</h1>
-  <p>가본 곳의 와이파이·화장실 비번을<br>지도에 꽂아두세요</p>
+  <p>자주 가는 곳의 Wi-Fi와 출입 비밀번호를<br>장소별로 안전하게 보관하세요.</p>
   <div class="steps">
-    <div><b>1</b><span>안내문을 한 장 찍으면 끝<small>근처 가게와 비번을 알아서 채워요</small></span></div>
-    <div><b>2</b><span>다시 가면 첫 화면에 바로<small>근처에 오면 비번 카드가 떠요</small></span></div>
-    <div><b>3</b><span>모든 정보는 이 폰에만<small>서버로 보내지 않아요</small></span></div>
+    <div><b>1</b><span>장소를 선택해 저장<small>현재 위치·이름 검색 또는 직접 입력</small></span></div>
+    <div><b>2</b><span>비밀번호는 편한 방법으로<small>안내문 사진에서 인식하거나 직접 입력</small></span></div>
+    <div><b>3</b><span>필요할 때 바로 확인하고 복사<small>저장 정보는 이 기기에 보관돼요</small></span></div>
   </div>
   <button class="go" id="introGo">시작하기</button>
 </div>
@@ -1266,7 +1266,7 @@ $('lockF').addEventListener('submit', async e => {
   if (await hash(inp.value) === lsGet(PINK)) { $('lock').classList.remove('on'); inp.value = ''; }
   else { inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); }
 });
-$('introGo').onclick = () => { $('intro').classList.remove('on'); lsSet(INTRO, '1'); };
+$('introGo').onclick = () => { $('intro').classList.remove('on'); lsSet(INTRO, '1'); if (!places.length) startAddFlow(); };
 
 /* ---------- 시작 ---------- */
 function startAddFlow(){
