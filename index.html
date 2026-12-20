@@ -340,6 +340,7 @@ body{background:#f6faf8;color:var(--ink)}
 .photos{margin-top:8px}.ph{width:94px;height:94px;border-radius:14px}.photo-add{font-size:30px;color:var(--g);background:#eaf8f2;border:1px dashed #b6e6d3}
 .saved-list{display:grid;gap:8px;margin-top:12px}
 .list-filter-label{font-size:11px;color:var(--sub);font-weight:750;margin:2px 0 5px}.list-categories{margin-bottom:10px}.list-categories button{display:flex;align-items:center;gap:6px}.list-categories button i{width:8px;height:8px;border-radius:50%;background:var(--c)}.list-info-label{margin-top:2px}.list-sort{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 2px;color:var(--sub);font-size:12px;font-weight:650}.list-sort select{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:7px 10px;font-size:12px;font-weight:700}.saved-list{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.list-result-count{margin:10px 2px 7px;color:var(--sub);font-size:11px;font-weight:650}
 .list-heading{display:flex;align-items:center;justify-content:space-between}
 .eyebrow{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--g)}
 .list-heading h2,.settings-heading h2{margin:3px 0 10px}
@@ -961,8 +962,9 @@ function openList(){
       ${Object.entries(CATS).map(([k,c]) => [k,c,arr.filter(x => (x.p.cat || 'etc') === k).length]).filter(x => x[2] > 0).map(([k,c,n]) => `<button data-list-cat="${k}"><i style="--c:${c.c}"></i>${c.n} ${n}</button>`).join('')}
     </div>
     <div class="list-filter-label list-info-label">보유 정보</div>
-    <div class="tabs list-filters list-info-filters"><button class="on" data-list-filter="all">전체</button><button data-list-filter="wifi">Wi-Fi</button><button data-list-filter="wc">화장실</button><button data-list-filter="etc">기타 정보 없음</button></div>
+    <div class="tabs list-filters list-info-filters"><button class="on" data-list-filter="all">전체</button><button data-list-filter="wifi">Wi-Fi</button><button data-list-filter="wc">화장실</button><button data-list-filter="etc">정보 없음</button></div>
     <div class="list-sort"><span>정렬</span><select id="listSort" aria-label="장소 정렬"><option value="distance">가까운 순</option><option value="recent">최근 수정순</option><option value="name">이름순</option></select></div>
+    <div class="list-result-count" id="listResultCount">${arr.length}곳 표시 중</div>
     <div class="saved-list" id="savedRows">${rows([...arr].sort((a,b)=>a.d-b.d))}</div>`, 'list');
   const input = $('listSearch'), box = $('savedRows'), sort = $('listSort');
   let activeInfo = 'all', activeCat = 'all';
@@ -977,6 +979,8 @@ function openList(){
     if (sort.value === 'recent') filtered.sort((a,b) => (+b.p.updated || +b.p.created || 0) - (+a.p.updated || +a.p.created || 0));
     else if (sort.value === 'name') filtered.sort((a,b) => (a.p.name || '').localeCompare(b.p.name || '', 'ko'));
     else filtered.sort((a,b) => a.d-b.d);
+    const count = $('listResultCount');
+    if (count) count.textContent = filtered.length === arr.length ? `${filtered.length}곳 표시 중` : `${filtered.length}곳 찾음 · 전체 ${arr.length}곳`;
     box.innerHTML = rows(filtered);
   };
   input.addEventListener('input', update);
