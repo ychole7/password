@@ -735,7 +735,7 @@ async function openDetail(id){
   const c = cat(p), photos = p.photos || [];
   const eyeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   const copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
-  const card = (label, val, key, secret) => val ? `<div class="credential-card"><div class="credential-icon">${key === 'ssid' ? '⌁' : '●'}</div><div class="credential-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? `data-secret="${esc(val)}"` : ''}>${esc(secret ? '••••••••' : val)}</div></div><div class="credential-actions">${secret ? `<button class="reveal-btn" type="button" data-act="reveal" aria-label="비밀번호 보기" aria-pressed="false">${eyeIcon}</button>` : ''}<button class="reveal-btn copy-credential" type="button" data-act="copy-credential" data-key="${key}" aria-label="${key === 'ssid' ? '네트워크 이름 복사' : '비밀번호 복사'}">${copyIcon}</button></div></div>` : '';
+  const card = (label, val, key, secret) => val ? `<div class="credential-card"><div class="credential-icon" aria-hidden="true">${key === 'ssid' ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a4 4 0 0 1 4 0"/><path d="M12 20h.01"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-3 3"/></svg>'}</div><div class="credential-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? `data-secret="${esc(val)}"` : ''}>${esc(secret ? '••••••••' : val)}</div></div><div class="credential-actions">${secret ? `<button class="reveal-btn" type="button" data-act="reveal" aria-label="비밀번호 보기" aria-pressed="false">${eyeIcon}</button>` : ''}<button class="reveal-btn copy-credential" type="button" data-act="copy-credential" data-key="${key}" aria-label="${key === 'ssid' ? '네트워크 이름 복사' : '비밀번호 복사'}">${copyIcon}</button></div></div>` : '';
   const none = !p.ssid && !p.wifipw && !p.wcpw;
   openSheet(`
     <div class="detail-hero">
@@ -743,13 +743,13 @@ async function openDetail(id){
       <div class="detail-title"><span class="chip" style="--c:${c.c}">${c.n}</span><h2>${esc(p.name)}</h2><p class="addr">${esc(p.address)}</p></div>
       <button class="detail-edit" data-act="edit" aria-label="장소 정보 수정"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>
     </div>
-    <div class="detail-section-title"><span>접속 정보</span><small>필요한 정보를 확인하거나 복사하세요</small></div>
+    <div class="detail-section-title"><span>저장된 정보</span><small>눌러서 확인하거나 복사할 수 있어요</small></div>
     <div class="credential-group"><div class="credential-group-title">Wi-Fi</div><div class="credential-list">
       ${card('네트워크 이름', p.ssid, 'ssid')}
       ${card('비밀번호', p.wifipw, 'wifipw', true)}
     </div></div>
     ${p.wcpw ? `<div class="credential-group"><div class="credential-group-title">출입 정보</div><div class="credential-list">${card('화장실 비밀번호', p.wcpw, 'wcpw', true)}</div></div>` : ''}
-    ${none ? '<p class="empty">아직 저장된 접속 정보가 없어요.</p>' : ''}
+    ${none ? '<p class="empty">아직 저장된 비밀번호 정보가 없어요.</p>' : ''}
     ${p.memo ? `<section class="detail-block"><div class="block-title">메모</div><div class="memo">${esc(p.memo)}</div></section>` : ''}
     ${photos.length ? `<section class="detail-block"><div class="block-title">첨부 사진 <small>${photos.length}장</small></div><div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}<button class="ph photo-add" data-act="edit">＋</button></div></section>` : ''}
     ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}"><b>${stale(p) ? '확인 필요' : '마지막 확인'}</b> · ${esc(p.checked)}${stale(p) ? ' · 정보가 변경됐을 수 있어요. 확인해 주세요' : ''}</p>` : '<p class="chk">정보를 확인한 날짜가 아직 없어요.</p>'}
