@@ -707,7 +707,7 @@ async function openDetail(id){
   const c = cat(p), photos = p.photos || [];
   const eyeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   const copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
-  const card = (label, val, key, secret) => val ? `<div class="credential-card"><div class="credential-icon">${key === 'ssid' ? '⌁' : '●'}</div><div class="credential-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? `data-secret="${esc(val)}"` : ''}>${esc(secret ? '••••••••' : val)}</div></div>${secret ? `<div class="credential-actions"><button class="reveal-btn" type="button" data-act="reveal" aria-label="비밀번호 보기" aria-pressed="false">${eyeIcon}</button><button class="reveal-btn copy-credential" type="button" data-act="copy-credential" data-key="${key}" aria-label="비밀번호 복사">${copyIcon}</button></div>` : ''}</div>` : '';
+  const card = (label, val, key, secret) => val ? `<div class="credential-card"><div class="credential-icon">${key === 'ssid' ? '⌁' : '●'}</div><div class="credential-main"><small>${label}</small><div class="val ${secret ? 'mask' : ''}" ${secret ? `data-secret="${esc(val)}"` : ''}>${esc(secret ? '••••••••' : val)}</div></div><div class="credential-actions">${secret ? `<button class="reveal-btn" type="button" data-act="reveal" aria-label="비밀번호 보기" aria-pressed="false">${eyeIcon}</button>` : ''}<button class="reveal-btn copy-credential" type="button" data-act="copy-credential" data-key="${key}" aria-label="${key === 'ssid' ? '네트워크 이름 복사' : '비밀번호 복사'}">${copyIcon}</button></div></div>` : '';
   const none = !p.ssid && !p.wifipw && !p.wcpw;
   openSheet(`
     <div class="detail-hero">
@@ -715,7 +715,7 @@ async function openDetail(id){
       <div class="detail-title"><span class="chip" style="--c:${c.c}">${c.n}</span><h2>${esc(p.name)}</h2><p class="addr">${esc(p.address)}</p></div>
       <button class="detail-edit" data-act="edit" aria-label="수정">✎</button>
     </div>
-    <div class="detail-section-title"><span>저장된 정보</span><small>눈으로 확인하거나 복사할 수 있어요</small></div>
+    <div class="detail-section-title"><span>저장된 정보</span><small>비밀번호를 확인하거나 바로 복사하세요</small></div>
     <div class="credential-group"><div class="credential-group-title">Wi-Fi</div><div class="credential-list">
       ${card('네트워크 이름', p.ssid, 'ssid')}
       ${card('비밀번호', p.wifipw, 'wifipw', true)}
@@ -980,7 +980,7 @@ $('sheet').addEventListener('click', async e => {
       toast('장소 이름을 검색해 주세요');
       break;
     case 'close': closeSheet(); break;
-    case 'copy-credential': { const key = t.dataset.key; if (['wifipw','wcpw'].includes(key) && p[key]) copy(p[key]); break; }
+    case 'copy-credential': { const key = t.dataset.key; if (['ssid','wifipw','wcpw'].includes(key) && p[key]) { copy(p[key]); toast(key === 'ssid' ? '네트워크 이름을 복사했어요' : '비밀번호를 복사했어요'); } break; }
     case 'toggle-form-secret': {
       const inp = t.parentElement.querySelector('input');
       const showing = t.getAttribute('aria-pressed') === 'true';
