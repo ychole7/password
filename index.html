@@ -461,7 +461,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="top">
   <form id="sf" autocomplete="off">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M12 18h3"/></svg></span>
-    <input id="q" type="search" placeholder="가게 이름이나 저장한 곳 검색" enterkeyhint="search">
+    <input id="q" type="search" placeholder="장소명 또는 저장한 장소 검색" enterkeyhint="search">
     <button>검색</button>
   </form>
   <div class="chips" id="chips"></div>
@@ -495,11 +495,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="cover" id="intro">
   <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v8M12 18h3"/></svg></span>
   <h1>PassPin</h1>
-  <p>자주 가는 곳의 Wi-Fi와 출입 비밀번호를<br>장소별로 안전하게 보관하세요.</p>
+  <p>자주 가는 장소의 Wi-Fi와 출입 정보를<br>장소별로 안전하게 보관하세요.</p>
   <div class="steps">
     <div><b>1</b><span>장소를 선택해 저장<small>현재 위치·이름 검색 또는 직접 입력</small></span></div>
     <div><b>2</b><span>비밀번호는 편한 방법으로<small>안내문 사진에서 인식하거나 직접 입력</small></span></div>
-    <div><b>3</b><span>필요할 때 바로 확인하고 복사<small>저장 정보는 이 기기에 보관돼요</small></span></div>
+    <div><b>3</b><span>필요할 때 바로 확인하고 복사<small>저장한 정보는 이 기기에 안전하게 보관돼요</small></span></div>
   </div>
   <button class="go" id="introGo">시작하기</button>
 </div>
@@ -742,16 +742,16 @@ async function openDetail(id){
       <div class="detail-title"><span class="chip" style="--c:${c.c}">${c.n}</span><h2>${esc(p.name)}</h2><p class="addr">${esc(p.address)}</p></div>
       <button class="detail-edit" data-act="edit" aria-label="수정">✎</button>
     </div>
-    <div class="detail-section-title"><span>저장된 정보</span><small>비밀번호를 확인하거나 바로 복사하세요</small></div>
+    <div class="detail-section-title"><span>저장된 정보</span><small>저장한 접속 정보를 확인하고 복사할 수 있어요</small></div>
     <div class="credential-group"><div class="credential-group-title">Wi-Fi</div><div class="credential-list">
       ${card('네트워크 이름', p.ssid, 'ssid')}
       ${card('비밀번호', p.wifipw, 'wifipw', true)}
     </div></div>
     ${p.wcpw ? `<div class="credential-group"><div class="credential-group-title">출입 정보</div><div class="credential-list">${card('화장실 비밀번호', p.wcpw, 'wcpw', true)}</div></div>` : ''}
-    ${none ? '<p class="empty">저장된 비밀번호가 없어요.</p>' : ''}
+    ${none ? '<p class="empty">아직 저장된 접속 정보가 없어요.</p>' : ''}
     ${p.memo ? `<section class="detail-block"><div class="block-title">메모</div><div class="memo">${esc(p.memo)}</div></section>` : ''}
     ${photos.length ? `<section class="detail-block"><div class="block-title">첨부 사진 <small>${photos.length}장</small></div><div class="photos" id="dPhotos">${photos.map(pid => `<button class="ph" data-act="view" data-pid="${esc(pid)}"><img alt="첨부 사진"></button>`).join('')}<button class="ph photo-add" data-act="edit">＋</button></div></section>` : ''}
-    ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}"><b>${stale(p) ? '확인 필요' : '마지막 확인'}</b> · ${esc(p.checked)}${stale(p) ? ' · 오래된 정보일 수 있어요' : ''}</p>` : '<p class="chk">아직 확인 기록이 없어요.</p>'}
+    ${p.checked ? `<p class="chk${stale(p) ? ' old' : ''}"><b>${stale(p) ? '확인 필요' : '마지막 확인'}</b> · ${esc(p.checked)}${stale(p) ? ' · 정보가 변경됐을 수 있어요. 확인해 주세요' : ''}</p>` : '<p class="chk">정보를 확인한 날짜가 아직 없어요.</p>'}
     <div class="btns detail-actions"><button data-act="checked">오늘 정보 확인</button><button data-act="edit" class="pri">장소 정보 수정</button><a class="route-action" href="https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${p.lat},${p.lng}" target="_blank" rel="noopener">길찾기</a></div>
     <button class="del" data-act="del">장소 삭제</button>`, 'detail');
   if (map) map.panTo(new kakao.maps.LatLng(p.lat, p.lng));
@@ -1014,7 +1014,7 @@ function openNearby(kind){
         const c = CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc;
         const isSaved = saved.has(r.id);
         return `<button class="li nearby-place ${isSaved ? 'is-saved' : ''}" data-act="pick" data-i="${i}"><i style="--c:${c.c}">${c.s}</i><b>${esc(r.place_name)}<em class="${isSaved ? 'saved-state' : 'add-state'}">${isSaved ? '저장됨 · 상세 보기' : '＋ 등록하기'}</em></b><small>${r.distance ? fmtD(+r.distance) : ''}</small></button>`;
-      }).join('') : '<div class="nearby-empty"><p class="empty">주변에서 장소를 찾지 못했어요.</p><p class="sub">검색 반경 안에 결과가 없어요. 장소명을 직접 입력해 등록할 수 있습니다.</p></div>') +
+      }).join('') : '<div class="nearby-empty"><p class="empty">주변에서 장소를 찾지 못했어요. 장소 이름으로 검색해 보세요.</p><p class="sub">검색 반경 안에 결과가 없어요. 장소명을 직접 입력해 등록할 수 있습니다.</p></div>') +
       '<button class="direct-add" data-act="direct-add"><span>＋</span><b>원하는 장소가 없나요? 직접 등록</b><small>장소명과 주소를 입력해 저장</small></button>', 'nearby');
     });
 }
@@ -1031,7 +1031,7 @@ function openSettings(){
     <section class="settings-card"><div class="settings-data-summary"><b>내 저장 데이터</b><span>${places.length}곳 · 사진 ${photoCount}장</span></div>
       <button class="settings-link" data-act="export"><span class="settings-icon"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg></span><span><b>데이터 백업</b><small>장소 정보와 사진을 JSON 파일로 저장</small></span><strong>›</strong></button>
       <button class="settings-link" data-act="import"><span class="settings-icon"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></span><span><b>데이터 복원</b><small>기존 백업 파일을 현재 데이터에 병합</small></span><strong>›</strong></button>
-      <p class="settings-note">복원은 기존 장소를 모두 지우지 않아요. 같은 ID의 장소는 백업 내용으로 갱신되고, 새 장소는 추가돼요.</p>
+      <p class="settings-note">복원하면 기존 데이터는 유지돼요. 같은 장소는 백업 내용으로 갱신되고, 새 장소는 추가돼요.</p>
     </section>
     <section class="settings-card"><div class="settings-row"><span class="settings-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>테마</b><small>소프트 민트 프리미엄</small></div><strong>라이트</strong></div>
       <div class="settings-row"><span class="settings-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12a4 4 0 0 1 8 0 4 4 0 0 1-8 0Z"/></svg></span><div><b>OCR 자동 인식</b><small>사진에서 Wi-Fi 정보를 인식해요.</small></div><strong>사용 중</strong></div>
@@ -1151,7 +1151,7 @@ $('sf').addEventListener('submit', e => {
         const isSaved = saved.has(r.id);
         const d = r.distance ? fmtD(+r.distance) : '';
         return `<button class="li search-place ${isSaved ? 'is-saved' : ''}" data-act="pick" data-i="${i}"><i style="--c:${(CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc).c}">${(CATS[KAKAO_CAT[r.category_group_code]] || CATS.etc).s}</i><b>${esc(r.place_name)}<em class="${isSaved ? 'saved-state' : 'add-state'}">${isSaved ? '저장됨 · 상세 보기' : '장소 선택'}</em></b><small>${esc(r.road_address_name || r.address_name || '')}</small><small class="search-distance">${d}</small></button>`;
-      }).join('') : '<p class="empty">검색 결과가 없어요. 장소명을 확인하거나 직접 등록해 주세요.</p>'}`, 'search');
+      }).join('') : '<p class="empty">검색 결과가 없어요. 다른 이름으로 검색하거나 직접 등록해 보세요.</p>'}`, 'search');
   };
   if (!ps) { show([]); return; }
   ps.keywordSearch(q, (data, st) => show(st === kakao.maps.services.Status.OK ? data : []), {location: map.getCenter()});
@@ -1290,17 +1290,17 @@ function startAddFlow(){
     <div class="add-choice-head">
       <span class="eyebrow">ADD A PLACE</span>
       <h2>어떻게 추가할까요?</h2>
-      <p class="sub">장소를 선택하면 바로 등록할 수 있어요.</p>
+      <p class="sub">주변에서 찾거나 이름을 검색해 간편하게 저장하세요.</p>
     </div>
     <div class="add-choice-list">
       <button class="add-choice" data-act="add-photo">
-        <span class="add-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m5 17 5-5 3 3 2-2 4 4"/></svg></span><span class="add-choice-copy"><b>사진에서 자동 입력</b><small>안내문을 찍으면 OCR · QR 정보를 읽어요</small></span><span class="add-choice-arrow">›</span>
+        <span class="add-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m5 17 5-5 3 3 2-2 4 4"/></svg></span><span class="add-choice-copy"><b>사진에서 자동 입력</b><small>안내문 사진에서 Wi-Fi 정보와 QR 코드를 인식해요</small></span><span class="add-choice-arrow">›</span>
       </button>
       <button class="add-choice" data-act="add-here">
-        <span class="add-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></span><span class="add-choice-copy"><b>지금 여기 등록</b><small>현재 위치 주변 장소를 찾아 선택해요</small></span><span class="add-choice-arrow">›</span>
+        <span class="add-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></span><span class="add-choice-copy"><b>지금 여기 등록</b><small>내 주변 장소를 찾아 선택하고 저장해요</small></span><span class="add-choice-arrow">›</span>
       </button>
       <button class="add-choice" data-act="add-search">
-        <span class="add-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><span class="add-choice-copy"><b>이름으로 검색</b><small>장소 이름으로 찾아서 등록</small></span><span class="add-choice-arrow">›</span>
+        <span class="add-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><span class="add-choice-copy"><b>이름으로 검색</b><small>장소 이름을 검색해 선택하고 저장해요</small></span><span class="add-choice-arrow">›</span>
       </button>
     </div>
     <button class="add-choice-close" data-act="close">닫기</button>
