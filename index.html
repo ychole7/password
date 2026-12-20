@@ -655,7 +655,7 @@ document.addEventListener('click', e => {
     case 'copy': { const p = places.find(x => x.id === t.dataset.id); if (p) copy(p[t.dataset.k]); break; }
     case 'nearby':
       if (myPos) openNearby('all');
-      else { openSheet('<h2>주변 가게</h2><p class="sub">위치 확인 중…</p>', 'nearby'); locate(true, () => openNearby('all'), () => openNearby('all')); }
+      else { openSheet('<h2>주변 장소</h2><p class="sub">위치 확인 중…</p>', 'nearby'); locate(true, () => openNearby('all'), () => openNearby('all')); }
       break;
     case 'tap': startAddFlow(); break;
     case 'here': locate(true, pos => reverse(pos.lat, pos.lng, addr => openForm({name: '', address: addr, ...pos}))); break;
@@ -676,7 +676,7 @@ $('quickCam').addEventListener('change', e => {
 
 function loadCands(){
   const box = $('cands'); if (!box || !draft) return;
-  if (!ps) { box.innerHTML = '<p class="sub">지도가 준비되면 주변 가게를 보여드려요</p>'; return; }
+  if (!ps) { box.innerHTML = '<p class="sub">지도가 준비되면 주변 장소를 보여드려요</p>'; return; }
   const b = basePos(), at = new kakao.maps.LatLng(b.lat, b.lng);
   Promise.all(Object.values(NEAR_CODES).map(c => new Promise(r => ps.categorySearch(c, (d, st) => r(st === kakao.maps.services.Status.OK ? d : []),
     {location: at, radius: CAND_M, sort: kakao.maps.services.SortBy.DISTANCE}))))
@@ -778,7 +778,7 @@ function openForm(d, quick = false){
   openSheet(`
     <form id="pf" autocomplete="off" class="place-form">
       <div class="form-heading"><div><span class="eyebrow">PASS PIN · PLACE</span><h2 id="fTitle">${p.id ? '장소 정보 수정' : '새 장소 추가'}</h2><p class="sub">장소에 필요한 정보를 안전하게 보관하세요.</p></div></div>
-      ${quick ? '<h3>주변 장소 선택</h3><div class="cands" id="cands"><p class="sub">주변 가게 찾는 중…</p></div>' : ''}
+      ${quick ? '<h3>주변 장소 선택</h3><div class="cands" id="cands"><p class="sub">주변 장소 찾는 중…</p></div>' : ''}
       <p class="addr form-address" id="fAddr">${esc(p.address)}</p>
       <div class="photos" id="fPhotos"></div>
       <div class="form-section"><div class="block-title">장소 정보</div>
@@ -1001,7 +1001,7 @@ function openNearby(kind){
   const codes = kind === 'all' ? Object.values(NEAR_CODES) : [NEAR_CODES[kind]];
   const tabs = [['all', '전체'], ['cafe', '카페'], ['food', '식당'], ['hotel', '숙소']]
     .map(([k, n]) => `<button data-act="nearby" data-k="${k}" class="${kind === k ? 'on' : ''}">${n}</button>`).join('');
-  const head = `<h2>주변 가게</h2><p class="sub">${myPos ? '내 위치' : '지도 가운데'}에서 500m 이내 · 가까운 순</p><div class="tabs">${tabs}</div>`;
+  const head = `<h2>주변 장소</h2><p class="sub">${myPos ? '내 위치' : '지도 가운데'}에서 500m 이내 · 가까운 순</p><div class="tabs">${tabs}</div>`;
   openSheet(head + '<p class="empty">불러오는 중…</p>', 'nearby');
   Promise.all(codes.map(c => new Promise(r => ps.categorySearch(c, (d, st) => r(st === kakao.maps.services.Status.OK ? d : []),
     {location: at, radius: 500, sort: kakao.maps.services.SortBy.DISTANCE}))))
