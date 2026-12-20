@@ -952,7 +952,10 @@ function updateTokenHint(){ const h = $('tokHint'); if (h) h.textContent = `누�
 function openList(){
   const base = basePos();
   const arr = visible().map(p => ({p, d: base ? dist(base, p) : 0}));
-  const rows = items => items.length ? items.map(({p,d}) => `<button class="saved-row" data-act="open" data-id="${esc(p.id)}"><span class="saved-symbol" style="--c:${cat(p).c}">${cat(p).s}</span><span class="saved-copy"><b>${esc(p.name)}</b><small>${cat(p).n} · ${[p.ssid && 'Wi-Fi',p.wcpw && '화장실'].filter(Boolean).join(', ') || '장소 정보'}</small></span><span class="saved-distance">${base ? fmtD(d) : ''}</span><span class="saved-star">${p.favorite ? '★' : '›'}</span></button>`).join('') : '<p class="empty">조건에 맞는 장소가 없어요.</p>';
+  const rows = items => items.length ? items.map(({p,d}) => {
+    const c = cat(p), info = [p.ssid && 'Wi-Fi',p.wifipw && 'Wi-Fi 비밀번호',p.wcpw && '화장실'].filter(Boolean);
+    return `<button class="saved-row" data-act="open" data-id="${esc(p.id)}"><span class="saved-symbol" style="--c:${c.c}" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span><span class="saved-copy"><b>${esc(p.name)}</b><small>${c.n} · ${info.length ? info.join(', ') : '비밀번호 미등록'}</small></span><span class="saved-distance">${base ? fmtD(d) : ''}</span><span class="saved-star">${p.favorite ? '★' : '›'}</span></button>`;
+  }).join('') : '<p class="empty">조건에 맞는 장소가 없어요.</p>';
   openSheet(`
     <div class="list-heading"><div><span class="eyebrow">YOUR PLACES</span><h2>저장한 장소 <span class="cnt">${arr.length}</span></h2></div></div>
     <label class="list-search"><span>⌕</span><input id="listSearch" type="search" placeholder="장소 이름, 메모 검색"></label>
