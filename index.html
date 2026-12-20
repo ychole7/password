@@ -860,7 +860,7 @@ function parseText(text){
   const clean = v => (v || '').replace(/^[\s:：=\-()]+|[\s|()]+$/g, '').trim();
   const valid = (v, kind) => {
     v = clean(v).replace(/^(?:이름|name|비밀번호|password|ssid)\s*/i, '').trim();
-    if (!v || /^(?:이용|안내|카페|guest wifi|wifi|wi-fi|ssid|password|비밀번호|이름|pass|pin|cafe)$/i.test(v)) return '';
+    if (!v || /^(?:이용|안내|이용 안내|카페|guest wifi|wifi|wi-fi|ssid|password|비밀번호|이름|pass|pin|cafe)$/i.test(v)) return '';
     if (kind === 'pw' && !/[a-z0-9]/i.test(v)) return '';
     return v.split(/\s{2,}/)[0].trim();
   };
