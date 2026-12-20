@@ -879,7 +879,7 @@ function parseText(text){
     }
     return '';
   };
-  const idLabel = /(?:wi\s*-?\s*fi\s*(?:name|이름)?\s*(?:\(\s*ssid\s*\))?|ssid\s*(?:name|이름)?|와이파이\s*(?:이름|명)?|네트워크\s*(?:이름|명)?)/i;
+  const idLabel = /(?:wi\s*-?\s*fi\s*(?:name|이름)|ssid(?:\s*(?:name|이름))?|와이파이\s*(?:이름|명)|네트워크\s*(?:이름|명))/i;
   const pwLabel = /(?:wi\s*-?\s*fi\s*)?(?:비밀\s*번호|비번|암호|패스워드|\bpassword\b|\bp\s*\/\s*w\b|\bkey\b)/i;
   const wcLabel = /(화장실|toilet|restroom|\bwc\b|도어락)/i;
   for (let i=0; i<lines.length; i++) {
