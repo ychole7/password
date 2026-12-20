@@ -891,7 +891,7 @@ function parseText(text){
     v = clean(v).replace(/^(?:이름|name|비밀번호|password|ssid)\s*/i, '').trim();
     if (!v || /^(?:이용|안내|이용 안내|카페|guest wifi|wifi|wi-fi|ssid|password|비밀번호|이름|pass|pin|cafe)$/i.test(v)) return '';
     if (kind === 'pw' && !/[a-z0-9]/i.test(v)) return '';
-    if (kind === 'id' && /^\\d+$/.test(v)) return '';
+    if (kind === 'id' && /^\d+$/.test(v)) return '';
     return v.split(/\s{2,}/)[0].trim();
   };
   const findValue = (i, labelRe, kind) => {
