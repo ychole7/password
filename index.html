@@ -470,6 +470,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .direct-add>span{grid-row:1/3;width:40px;height:40px;border-radius:13px;background:#d9f3e7;color:#0eaa80;display:grid;place-items:center;font-size:25px}
 .direct-add b{font-size:14px}.direct-add small{font-size:11px;color:#71877c;margin-top:3px}
 
+
+/* PassPin signature home card */
+.near{position:relative;overflow:hidden;background:linear-gradient(145deg,#087e65 0%,#0b9875 58%,#16a783 100%);color:#fff;border:0;border-radius:22px;padding:15px 14px 14px;margin:0 0 10px;box-shadow:0 10px 24px rgba(7,133,104,.2)}
+.near::after{content:'';position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-75px;top:-105px;pointer-events:none}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.hero-kicker{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.78);font-size:10px;font-weight:800;letter-spacing:.11em}
+.hero-kicker i{width:7px;height:7px;border-radius:50%;background:#a8f0d5;box-shadow:0 0 0 4px rgba(168,240,213,.15)}
+.hero-distance{flex:none;padding:4px 9px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.12);font-size:11px;font-weight:750;color:#fff}
+.hero-place{display:flex;align-items:center;gap:11px;margin-bottom:13px;min-width:0}
+.hero-category{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);color:#fff}
+.hero-category svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hero-title b{font-size:19px;line-height:1.25;font-weight:850;letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.hero-title small{font-size:11px;line-height:1.35;color:rgba(255,255,255,.74);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-detail{flex:none;width:32px;height:32px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:25px;line-height:1}
+.near .nrow{gap:8px}
+.near .nbox{min-width:0;min-height:58px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff;padding:9px 11px}
+.near .nbox small{font-size:10px;color:rgba(255,255,255,.72)}
+.near .nbox span{font-size:17px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.near .nbox em{font-size:10px;color:rgba(255,255,255,.72)}
+.hero-empty{padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.82);font-size:12px}
+.nearby-saved>span{font-size:11px;letter-spacing:-.01em}
+@media(max-height:740px){.near{padding:12px}.hero-top{margin-bottom:9px}.hero-place{margin-bottom:10px}.hero-category{width:38px;height:38px}}
+
 </style>
 </head>
 <body>
@@ -645,7 +669,7 @@ function renderHome(){
     const box = (label, v, k) => v ? `<button class="nbox" data-h="copy" data-id="${esc(p.id)}" data-k="${k}"><small>${label}</small><span>${esc(v)}</span><em>눌러서 복사</em></button>` : '';
     const boxes = box('와이파이 비번', p.wifipw, 'wifipw') + box('화장실 비번', p.wcpw, 'wcpw');
     const choices = nearby.length > 1 ? `<div class="nearby-saved"><span>주변에 저장한 장소 ${nearby.length}</span><div class="nearby-saved-list">${nearby.map(x => `<button data-h="near-pick" data-id="${esc(x.p.id)}" class="${x.p.id === p.id ? 'on' : ''}">${esc(x.p.name)} <small>${fmtD(x.d)}</small></button>`).join('')}</div></div>` : '';
-    $('near').innerHTML = `${choices}<div class="near"><div class="nh"><span class="dot"></span><b>${esc(p.name)}</b><button data-h="open" data-id="${esc(p.id)}">자세히</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<small>저장된 비밀번호가 없어요. ‘자세히’에서 정보를 추가해 보세요.</small>'}</div>`;
+    $('near').innerHTML = `${choices}<div class="near"><div class="hero-top"><span class="hero-kicker"><i></i> NEARBY · SAVED PLACE</span><span class="hero-distance">${fmtD(selected.d)}</span></div><div class="hero-place"><span class="hero-category" style="--hero-cat:${cat(p).c}"><svg viewBox="0 0 24 24" aria-hidden="true">${cat(p).icon}</svg></span><div class="hero-title"><b>${esc(p.name)}</b><small>${esc(p.address || '주소 정보 없음')}</small></div><button class="hero-detail" data-h="open" data-id="${esc(p.id)}" aria-label="장소 상세 보기">›</button></div>${boxes ? `<div class="nrow">${boxes}</div>` : '<div class="hero-empty">저장된 접속 정보가 없어요. 장소 상세에서 추가할 수 있어요.</div>'}</div>`;
   } else {
     selectedNearbyId = null;
     $('near').innerHTML = '';
